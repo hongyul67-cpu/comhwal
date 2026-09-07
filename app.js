@@ -149,7 +149,7 @@ function renderUnits() {
 }
 
 function renderHome() {
-  hide('modeSel'); hide('game'); hide('result'); hide('board'); show('home');
+  hide('modeSel'); hide('game'); hide('result'); show('home');
   renderSubjects();
   renderReviewBar();
   renderUnits();
@@ -167,64 +167,78 @@ function renderReviewBar() {
 }
 function goHome() { renderHome(); }
 
-/* ---------- 수업 슬라이드(전자칠판) ----------
-   예전에는 board.html 이 따로 있었다. 이제 입구는 index.html 하나뿐이고
-   원고는 lesson.js · lesson-plus.js, 화면은 공용 board.js 가 담당한다.
-   1급 / 2급 은 board.js 의 tabs 로 갈라 준다 —
-   UNITS 의 idx 는 1급(전부), idx2 는 2급에서 쓸 슬라이드만 모은 것이다. */
-var boardReady = false;
-function goBoard() {
-  hide('home'); hide('modeSel'); hide('game'); hide('result'); show('board');
-  openBoardHome();
+/* ---------- 수업 슬라이드 (선생님용) ----------
+   원고는 lesson.js · lesson-plus.js, 화면은 links 의 공용 board-pro.js 다.
+   저장소에 사본을 두지 않는다 — 화면을 고쳐야 하면 links 저장소에서 고친다.
+
+   ▸ 1급 / 2급
+     슬라이드마다 g(급수)가 붙어 있고, 2급 수업에서는 g===1 인 것을 뺀다.
+     예전 뷰어는 탭으로 갈랐는데 공용 뷰어에는 탭이 없어서
+     단원 칸은 1급(전부)으로 두고 「전체 이어서」를 급수별로 두 칸 만든다.
+     2급에서 빠지는 단원·장수는 각 칸 설명에 적어 둔다.
+
+   ▸ 슬라이드 끝의 「… 개념게임으로 확인」 은 원고의 go:['글','링크'] 다.
+     공용 뷰어에는 그 칸이 없으므로 정답 해설(anse) 끝에 링크로 붙인다 —
+     열리는 시점(정답 공개)은 예전과 같고 ?rc= 도 그대로 넘어간다. */
+function bdRc(url) {
+  var rc = new URLSearchParams(location.search).get('rc');
+  if (!rc) return url;
+  return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'rc=' + encodeURIComponent(rc);
 }
-function openBoardHome() {
-  if (boardReady) return;
-  var el = $('boardHome');
-  if (!el) return;
-  if (!window.Board || !window.UNITS) {
-    el.innerHTML = '<p style="color:var(--tx2)">수업자료를 불러오지 못했습니다.</p>';
-    return;
+function bdSlide(s) {
+  if (!s.go) return s;
+  var o = {}; for (var k in s) o[k] = s[k];
+  o.anse = (s.anse || '') + '<a href="' + bdRc(s.go[1]) + '" target="_blank" rel="noopener" ' +
+    'style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:11px;' +
+    'background:linear-gradient(135deg,#0e9f6e,#3ad995);color:#062a1c;font-weight:800;' +
+    'text-decoration:none">' + s.go[0] + ' ↗</a>';
+  return o;
+}
+function openBoard() {
+  if (!window.BoardPro || !(window.LESSON || []).length) {
+    alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
-  var U = window.UNITS;
-  function make(pick) {
-    return U.map(function (u) { return { name: u.name, idx: pick(u) }; })
-            .filter(function (u) { return u.idx.length > 0; });
-  }
-  var t1 = make(function (u) { return u.idx; });
-  var t2 = make(function (u) { return u.idx2 || u.idx; });
-  function total(t) { return t.reduce(function (a, u) { return a + u.idx.length; }, 0); }
-  var only1 = U.filter(function (u) { return (u.idx2 || u.idx).length === 0; })
-               .map(function (u) { return u.name; });
+  var U = window.UNITS || [];
+  var ALL = window.LESSON.map(bdSlide);
+  var deckOf = function (idx) { return idx.map(function (i) { return ALL[i]; }); };
 
-  Board.home(el, { tabs: [
-    { label: '1급',
-      units: t1,
-      hint: '<b>1급 수업</b> — 데이터베이스(액세스)까지 모두 나옵니다. 슬라이드 ' + total(t1) + '장.' },
-    { label: '2급',
-      units: t2,
-      hint: '<b>2급 수업</b> — 스프레드시트까지만 나옵니다. 슬라이드 ' + total(t2) + '장.'
-          + (only1.length ? ' (1급 전용이라 숨김 : ' + only1.join(' · ') + ')' : '') }
-  ] });
-
-  /* 마지막에 고른 급수를 기억한다 — 예전 board.html 이 하던 것을 그대로 옮겼다.
-     board.js 의 탭 버튼을 그대로 눌러 주는 방식이라 공용 파일은 손대지 않는다. */
-  el.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-tab]');
-    if (t) { try { localStorage.setItem('board_grade', t.dataset.tab === '0' ? '1' : '2'); } catch (err) {} }
+  var menu = U.map(function (u) {
+    var n2 = (u.idx2 || u.idx).length;
+    var note = u.only1 ? ' · <b>1급 전용</b>'
+             : (n2 < u.idx.length ? ' · 2급 수업에서는 ' + n2 + '장' : '');
+    return { icon: '📘', title: u.name,
+             desc: '슬라이드 ' + u.idx.length + '장' + note,
+             run: { kind: 'lesson', deck: deckOf(u.idx) } };
   });
-  var saved = 2;
-  try { saved = Number(localStorage.getItem('board_grade')) === 1 ? 1 : 2; } catch (err) {}
-  if (saved === 2) {
-    var b2 = el.querySelector('[data-tab="1"]');
-    if (b2) b2.click();
-  }
-  boardReady = true;
+
+  var all1 = [], all2 = [], only1 = [];
+  U.forEach(function (u) {
+    all1 = all1.concat(u.idx);
+    all2 = all2.concat(u.idx2 || u.idx);
+    if (u.only1) only1.push(u.name);
+  });
+  menu.push({ icon: '📚', wide: true, title: '전체 이어서 — 1급 수업 (' + all1.length + '장)',
+              desc: '컴퓨터 일반 · 스프레드시트 · 데이터베이스까지 모두 나옵니다.',
+              run: { kind: 'lesson', deck: deckOf(all1) } });
+  menu.push({ icon: '📗', wide: true, title: '전체 이어서 — 2급 수업 (' + all2.length + '장)',
+              desc: '스프레드시트까지만 나옵니다.' +
+                    (only1.length ? ' (1급 전용이라 빠짐 : ' + only1.join(' · ') + ')' : ''),
+              run: { kind: 'lesson', deck: deckOf(all2) } });
+  menu.push({ icon: '⬜', wide: true, title: '빈 칠판', desc: '슬라이드 없이 판서만.',
+              run: { kind: 'blank' } });
+
+  BoardPro.open({
+    title: '📽️ 컴퓨터활용능력 · 수업 슬라이드',
+    sub: '요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>' +
+         '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    menu: menu
+  });
 }
 
 /* ---------- 모드 선택 ---------- */
 function openUnit(u) {
   state.unit = u;
-  hide('home'); hide('game'); hide('result'); hide('board'); show('modeSel');
+  hide('home'); hide('game'); hide('result'); show('modeSel');
   $('modeUnitName').textContent = DATA[state.subject].icon + ' ' + u.name;
 }
 
