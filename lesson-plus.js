@@ -15,7 +15,9 @@
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:38vh" ' +
       'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">' +
       '<defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">' +
-      '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' + body + '</svg>';
+      '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' +
+      /* 흰 종이 바탕 — 공용 뷰어의 그림 칸이 어두워서 바탕이 없으면 회색·검은 글자가 묻힌다 */
+      '<rect width="' + w + '" height="' + h + '" rx="10" fill="#fff"/>' + body + '</svg>';
   }
   function tx(x, y, s, o) {
     o = o || {};
@@ -124,7 +126,7 @@
     go: ['💻 개념게임에서 확인', G2]
   },
   {
-    u: U1, g: 2, t: '시스템 관리 — 정리와 조각 모음은 목적이 다르다',
+    u: U1, g: 2, t: '시스템 관리 — 정리와 조각 모음은 목적이 다르다', fig:'defrag', figq:1,
     svg: svg(520, 240,
       versus('디스크 정리', '불필요한 파일을 지운다 → 공간이 늘어난다',
              '조각 모음(최적화)', '흩어진 조각을 모은다 → 속도가 빨라진다', C.blue, C.gold) +
@@ -154,7 +156,7 @@
     go: ['📝 CBT로 점검', CBT2]
   },
   {
-    u: U1, g: 2, t: '자료의 표현 — 단위와 문자 코드',
+    u: U1, g: 2, t: '자료의 표현 — 단위와 문자 코드', fig:'datahier', figq:1,
     svg: svg(520, 250,
       tx(30, 32, '물리적 단위', { size: 13.5, b: 1, c: C.blue }) +
       cell(30, 40, 100, 38, '비트 Bit', '#eff6ff', C.blue, 12) +
@@ -190,7 +192,7 @@
     go: ['💻 개념게임에서 확인', G2]
   },
   {
-    u: U1, g: 2, t: '소프트웨어 — 사용권과 개발 순서',
+    u: U1, g: 2, t: '소프트웨어 — 사용권과 개발 순서', fig:'translate', figq:1,
     svg: svg(520, 240,
       cell(24, 34, 108, 42, '원시 프로그램', '#f9fafb', C.dim, 11.5) +
       arw(136, 55, 166, 55, C.green) + tx(151, 44, '컴파일', { a: 'middle', size: 10, c: C.green }) +
@@ -222,7 +224,7 @@
     go: ['📝 CBT로 점검', CBT2]
   },
   {
-    u: U1, g: 2, t: '멀티미디어 — 그림·소리·동영상 형식',
+    u: U1, g: 2, t: '멀티미디어 — 그림·소리·동영상 형식', fig:'bitvec',
     svg: svg(520, 245,
       versus('비트맵', '픽셀의 모임 · 확대하면 계단 · BMP JPG GIF PNG',
              '벡터', '점과 선을 수식으로 · 확대해도 매끄럽다 · WMF AI SVG', C.blue, C.pu) +
@@ -255,7 +257,7 @@
     go: ['💻 개념게임에서 확인', G2]
   },
   {
-    u: U1, g: 2, t: '정보 통신망과 무선 기술',
+    u: U1, g: 2, t: '정보 통신망과 무선 기술', fig:'lanwan', figq:1,
     svg: svg(520, 240,
       cell(24, 34, 108, 44, 'LAN', '#eff6ff', C.blue, 14) +
       tx(78, 96, '근거리 · 학교·회사', { a: 'middle', size: 11.5, c: C.dim }) +
@@ -322,7 +324,7 @@
 
   /* ═══════════════ ② 스프레드시트 ═══════════════ */
   {
-    u: U2, g: 2, t: '엑셀 화면과 데이터 입력',
+    u: U2, g: 2, t: '엑셀 화면과 데이터 입력', fig:'fill',
     svg: svg(520, 250,
       box(24, 26, 472, 40, '#eff6ff', C.blue) +
       cell(34, 32, 84, 28, 'B3', '#fff', C.gold, 12.5) +
@@ -356,7 +358,7 @@
     go: ['💻 개념게임에서 확인', G2]
   },
   {
-    u: U2, g: 2, t: '표시 형식 — 세미콜론 네 구역',
+    u: U2, g: 2, t: '표시 형식 — 세미콜론 네 구역', fig:'numfmt', figq:1,
     svg: svg(520, 240,
       box(24, 30, 472, 52, '#f9fafb', C.dim) +
       tx(88, 62, '양수', { a: 'middle', size: 15, b: 1, c: C.blue }) +
@@ -389,7 +391,7 @@
     go: ['💻 개념게임에서 확인', G2]
   },
   {
-    u: U2, g: 2, t: '통계 · 조건부 집계 함수',
+    u: U2, g: 2, t: '통계 · 조건부 집계 함수', fig:'count', figq:1,
     svg: svg(520, 245,
       box(24, 28, 230, 106, '#eff6ff', C.blue) +
       tx(139, 50, '개수 세는 4형제', { a: 'middle', size: 13, b: 1, c: C.blue }) +
@@ -424,7 +426,7 @@
     go: ['📊 실기 함수 연습소', XL2]
   },
   {
-    u: U2, g: 2, t: '찾기 · 참조 함수 — VLOOKUP의 두 얼굴',
+    u: U2, g: 2, t: '찾기 · 참조 함수 — VLOOKUP의 두 얼굴', fig:'vlookup', figq:1,
     svg: svg(520, 245,
       box(24, 28, 472, 96, '#f9fafb', C.dim) +
       tx(260, 50, 'VLOOKUP(찾을값, 표, 몇 번째 열, 찾는 방법)', { a: 'middle', size: 15, b: 1 }) +
@@ -460,7 +462,7 @@
     go: ['📊 실기 함수 연습소', XL2]
   },
   {
-    u: U2, g: 2, t: '문자열 · 날짜 함수',
+    u: U2, g: 2, t: '문자열 · 날짜 함수', fig:'strfn',
     svg: svg(520, 240,
       box(24, 28, 230, 104, '#eff6ff', C.blue) +
       tx(139, 50, '문자열', { a: 'middle', size: 13, b: 1, c: C.blue }) +
@@ -495,7 +497,7 @@
     go: ['📊 실기 함수 연습소', XL2]
   },
   {
-    u: U2, g: 2, t: '정렬과 필터 — 자동 필터 vs 고급 필터',
+    u: U2, g: 2, t: '정렬과 필터 — 자동 필터 vs 고급 필터', fig:'advfilter', figq:1,
     svg: svg(520, 245,
       versus('자동 필터', '한 열씩 조건 · 결과가 그 자리에서 걸러진다',
              '고급 필터', '조건 범위를 따로 만든다 · 다른 곳에 복사 가능', C.blue, C.gold) +
@@ -522,7 +524,7 @@
     go: ['📝 CBT로 점검', CBT2]
   },
   {
-    u: U2, g: 2, t: '부분합과 피벗 테이블',
+    u: U2, g: 2, t: '부분합과 피벗 테이블', fig:'pivot', figq:1,
     svg: svg(520, 245,
       cell(24, 30, 132, 46, '① 정렬', '#fef3c7', C.gold, 15) +
       arw(162, 53, 192, 53) +
@@ -555,7 +557,7 @@
     go: ['📝 CBT로 점검', CBT2]
   },
   {
-    u: U2, g: 2, t: '가상 분석 — 목표값 찾기 · 시나리오 · 통합',
+    u: U2, g: 2, t: '가상 분석 — 목표값 찾기 · 시나리오 · 통합', fig:'goalseek', figq:1,
     svg: svg(520, 240,
       cell(24, 30, 148, 50, '목표값 찾기', '#fef3c7', C.gold, 14) +
       tx(98, 100, '결과를 정해 놓고', { a: 'middle', size: 12 }) +
@@ -620,7 +622,7 @@
 
   /* ═══════════════ ③ 데이터베이스 (1급) ═══════════════ */
   {
-    u: U3, g: 1, t: '관계 설정과 참조 무결성',
+    u: U3, g: 1, t: '관계 설정과 참조 무결성', fig:'fk', figq:1,
     svg: svg(520, 235,
       box(40, 34, 180, 92, '#eff6ff', C.blue) +
       tx(130, 54, '학생 (기본 테이블)', { a: 'middle', size: 12.5, b: 1, c: C.blue }) +
@@ -655,7 +657,7 @@
     go: ['🗄️ SQL 연습소', AC1]
   },
   {
-    u: U3, g: 1, t: '쿼리의 종류 — 무엇을 하는 쿼리인가',
+    u: U3, g: 1, t: '쿼리의 종류 — 무엇을 하는 쿼리인가', fig:'qtypes', figq:1,
     svg: svg(520, 240,
       cell(24, 30, 110, 46, '선택 쿼리', '#eff6ff', C.blue, 13) +
       tx(79, 96, '조건에 맞는 것을', { a: 'middle', size: 11.5 }) + tx(79, 114, '골라 보여 준다', { a: 'middle', size: 11.5 }) +
@@ -689,7 +691,7 @@
     go: ['🗄️ SQL 연습소', AC1]
   },
   {
-    u: U3, g: 1, t: '폼 — 입력과 조회를 편하게',
+    u: U3, g: 1, t: '폼 — 입력과 조회를 편하게', fig:'formsec', figq:1,
     svg: svg(520, 240,
       box(30, 30, 460, 108, '#f9fafb', C.dim) +
       box(30, 30, 460, 26, '#eff6ff', C.blue) +
@@ -721,7 +723,7 @@
     go: ['💻 1급 개념게임', G1]
   },
   {
-    u: U3, g: 1, t: '보고서 — 인쇄를 위한 화면',
+    u: U3, g: 1, t: '보고서 — 인쇄를 위한 화면', fig:'rptsec', figq:1,
     svg: svg(520, 245,
       box(30, 28, 460, 150, '#f9fafb', C.dim) +
       box(30, 28, 460, 24, '#eff6ff', C.blue) + tx(260, 45, '보고서 머리글 — 맨 앞 한 번 (표지)', { a: 'middle', size: 11.5, b: 1, c: C.blue }) +

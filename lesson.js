@@ -20,7 +20,9 @@ function svg(w, h, body){
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:38vh" '
        + 'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">'
        + '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
-       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' + body + '</svg>';
+       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>'
+       /* 흰 종이 바탕 — 공용 뷰어의 그림 칸이 어두워서 바탕이 없으면 회색·검은 글자가 묻힌다 */
+       + '<rect width="' + w + '" height="' + h + '" rx="10" fill="#fff"/>' + body + '</svg>';
 }
 function tx(x, y, s, o){
   o = o || {};
@@ -39,7 +41,7 @@ function cell(x, y, w, h, t, fill, stroke, size){
 
 var LESSON = [
 {
-  u:'① 컴퓨터 일반', t:'기억장치 — 빠른 것은 작고, 큰 것은 느리다',
+  u:'① 컴퓨터 일반', t:'기억장치 — 빠른 것은 작고, 큰 것은 느리다', fig:'hier', figq:1,
   svg: svg(520, 250,
     (function(){
       var st = [['레지스터', 'CPU 안 · 가장 빠름', 300, C.red],
@@ -75,7 +77,7 @@ var LESSON = [
 },
 
 {
-  u:'① 컴퓨터 일반', t:'중앙처리장치 — 제어 · 연산 · 레지스터',
+  u:'① 컴퓨터 일반', t:'중앙처리장치 — 제어 · 연산 · 레지스터', fig:'cpu', figq:1,
   svg: svg(520, 240,
     box(150, 40, 220, 120, '#eff6ff', C.blue) +
     tx(260, 62, 'CPU', {a:'middle', size:18, b:1, c:C.blue}) +
@@ -111,7 +113,7 @@ var LESSON = [
 },
 
 {
-  u:'① 컴퓨터 일반', t:'운영체제 — 자원을 관리하는 소프트웨어',
+  u:'① 컴퓨터 일반', t:'운영체제 — 자원을 관리하는 소프트웨어', fig:'oslayer', figq:1,
   svg: svg(520, 245,
     box(30, 38, 460, 40, '#eff6ff', C.blue) +
     tx(260, 63, '응용 소프트웨어 — 워드 · 엑셀 · 브라우저', {a:'middle', size:13.5, b:1, c:C.blue}) +
@@ -144,7 +146,7 @@ var LESSON = [
 },
 
 {
-  u:'① 컴퓨터 일반', t:'네트워크 — 주소와 프로토콜',
+  u:'① 컴퓨터 일반', t:'네트워크 — 주소와 프로토콜', fig:'tcpip',
   svg: svg(520, 250,
     box(25, 28, 465, 60, '#eff6ff', C.blue) +
     tx(260, 52, 'IPv4  =  32비트  (8비트씩 4칸 · 192.168.0.1)', {a:'middle', b:1, size:16, c:C.blue}) +
@@ -179,7 +181,7 @@ var LESSON = [
 },
 
 {
-  u:'① 컴퓨터 일반', t:'인터넷 — 주소와 서비스',
+  u:'① 컴퓨터 일반', t:'인터넷 — 주소와 서비스', fig:'dns', figq:1,
   svg: svg(520, 240,
     box(30, 38, 225, 60, '#eff6ff', C.blue) +
     tx(142, 60, 'IPv4', {a:'middle', size:15, b:1, c:C.blue}) +
@@ -220,7 +222,7 @@ var LESSON = [
 },
 
 {
-  u:'① 컴퓨터 일반', t:'보안 — 무엇을 노리느냐로 구분한다',
+  u:'① 컴퓨터 일반', t:'보안 — 무엇을 노리느냐로 구분한다', fig:'malware', figq:1,
   svg: svg(520, 250,
     box(25, 28, 225, 96, '#fef2f2', C.red) +
     tx(137, 52, '악성 프로그램', {a:'middle', b:1, size:16, c:C.red}) +
@@ -257,7 +259,7 @@ var LESSON = [
 },
 
 {
-  u:'② 스프레드시트', t:'셀 참조 — $ 가 붙은 쪽은 안 움직인다',
+  u:'② 스프레드시트', t:'셀 참조 — $ 가 붙은 쪽은 안 움직인다', fig:'ref4', figq:1,
   svg: svg(520, 250,
     cell(30, 30, 110, 48, 'A1', '#f9fafb', C.dim, 20) +
     tx(85, 96, '상대 참조', {a:'middle', size:13.5, b:1}) +
@@ -294,7 +296,7 @@ var LESSON = [
 },
 
 {
-  u:'② 스프레드시트', t:'오류 메시지 — 무엇이 잘못됐다는 신호인가',
+  u:'② 스프레드시트', t:'오류 메시지 — 무엇이 잘못됐다는 신호인가', fig:'errA', figq:1,
   svg: svg(520, 245,
     (function(){
       var e = [['#DIV/0!', '0 으로 나눔'], ['#N/A', '값을 못 찾음'],
@@ -436,7 +438,7 @@ var LESSON = [
 },
 
 {
-  u:'② 스프레드시트', t:'차트 — 무엇을 보여 주려는가',
+  u:'② 스프레드시트', t:'차트 — 무엇을 보여 주려는가', fig:'charttypes', figq:1,
   svg: svg(520, 245,
     (function(){
       var h = [40, 62, 30, 78], o = '';
@@ -474,7 +476,7 @@ var LESSON = [
 },
 
 {
-  u:'② 스프레드시트', t:'매크로 — 반복 작업을 한 번에',
+  u:'② 스프레드시트', t:'매크로 — 반복 작업을 한 번에', fig:'macro',
   svg: svg(520, 235,
     box(25, 28, 465, 62, '#eff6ff', C.blue) +
     tx(260, 54, '매크로 = 내가 한 작업을 기록해 두었다가 다시 실행하는 것',
@@ -510,7 +512,7 @@ var LESSON = [
 },
 
 {
-  u:'② 스프레드시트', t:'인쇄 설정 — 한 장에 담는 법',
+  u:'② 스프레드시트', t:'인쇄 설정 — 한 장에 담는 법', fig:'printpage', figq:1,
   svg: svg(520, 240,
     '<rect x="150" y="40" width="220" height="120" fill="#fff" stroke="' + C.ink + '" stroke-width="2"/>' +
     '<line x1="150" y1="66" x2="370" y2="66" stroke="' + C.blue + '" stroke-width="2"/>' +
@@ -545,7 +547,7 @@ var LESSON = [
 },
 
 {
-  u:'③ 데이터베이스 (1급)', t:'데이터베이스 — 표 하나를 부르는 여러 이름',
+  u:'③ 데이터베이스 (1급)', t:'데이터베이스 — 표 하나를 부르는 여러 이름', fig:'tableparts', figq:1,
   svg: svg(520, 250,
     box(60, 40, 400, 34, '#eff6ff', C.blue) +
     tx(105, 63, '학번', {a:'middle', b:1, size:14}) + tx(200, 63, '이름', {a:'middle', b:1, size:14}) +
@@ -582,7 +584,7 @@ var LESSON = [
 },
 
 {
-  u:'③ 데이터베이스 (1급)', t:'기본키와 외래키 — 표를 잇는 고리',
+  u:'③ 데이터베이스 (1급)', t:'기본키와 외래키 — 표를 잇는 고리', fig:'fk', figq:1,
   svg: svg(520, 245,
     box(30, 40, 200, 110, '#eff6ff', C.blue) +
     tx(130, 60, '학생 테이블', {a:'middle', size:13.5, b:1, c:C.blue}) +
@@ -662,7 +664,7 @@ var LESSON = [
 },
 
 {
-  u:'③ 데이터베이스 (1급)', t:'SELECT 문 — 순서가 정해져 있다',
+  u:'③ 데이터베이스 (1급)', t:'SELECT 문 — 순서가 정해져 있다', fig:'sqlorder', figq:1,
   svg: svg(520, 245,
     (function(){
       var s = [['SELECT', '무엇을', C.blue], ['FROM', '어느 표에서', C.green],

@@ -228,10 +228,46 @@ function openBoard() {
               run: { kind: 'blank' } });
 
   BoardPro.open({
+    /* 슬라이드의 fig:'키' — figs.js 그림(배우기 카드와 같은 그림). 못 불러오면 옛 svg 가 나온다.
+       figq:1 은 그 장의 빈칸·퀴즈 답이 되는 이름표(ans)를 ? 로 가린다 */
+    fig: function (s) {
+      if (!s.fig || !window.FIG || !FIG.has(s.fig)) return '';
+      return FIG.svgOf(s.fig, s.figq ? { labels: false } : {});
+    },
     title: '📽️ 컴퓨터활용능력 · 수업 슬라이드',
     sub: '요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>' +
          '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
     menu: menu
+  });
+}
+
+/* ---------- 그림 (figs.js) ----------
+   figs.js 의 cards 가 카드 앞면 글자(t)와 같으면 그 카드의 그림이다.
+   · 단원을 열면 모드 단추 아래 「🖼️ 그림으로 먼저 보기」(접을 수 있음 · 접은 상태는 그 기기에 기억)
+   · 개념 카드를 뒤집으면(설명 쪽) 카드 아래에 그 카드의 그림 — 앞면에서는 안 보인다(답이 보이니까)
+   · 퀴즈·OX·매칭에는 그림을 쓰지 않는다 */
+var FIGKEY = 'comhwal_fig_open';
+function figsOfCard(term) {
+  var F = window.FIGS || {}, out = [];
+  if (!window.FIG) return out;
+  Object.keys(F).forEach(function (k) { if ((F[k].cards || []).indexOf(term) >= 0) out.push(k); });
+  return out;
+}
+function figsOfUnit(u) {
+  var seen = {}, out = [];
+  u.cards.forEach(function (c) { figsOfCard(c.t).forEach(function (k) { if (!seen[k]) { seen[k] = 1; out.push(k); } }); });
+  return out;
+}
+function renderUnitFigs(u) {
+  var box = $('unitFigs'), keys = figsOfUnit(u);
+  if (!box) return;
+  if (!keys.length) { box.innerHTML = ''; return; }
+  var open = true;
+  try { open = localStorage.getItem(FIGKEY) !== '0'; } catch (e) {}
+  box.innerHTML = '<details class="ufig"' + (open ? ' open' : '') + '><summary>🖼️ 그림으로 먼저 보기 ' +
+    '<small>(' + keys.length + '장 · 누르면 크게)</small></summary>' + FIG.gallery(keys) + '</details>';
+  box.querySelector('details').addEventListener('toggle', function (e) {
+    try { localStorage.setItem(FIGKEY, e.target.open ? '1' : '0'); } catch (er) {}
   });
 }
 
@@ -240,6 +276,7 @@ function openUnit(u) {
   state.unit = u;
   hide('home'); hide('game'); hide('result'); show('modeSel');
   $('modeUnitName').textContent = DATA[state.subject].icon + ' ' + u.name;
+  renderUnitFigs(u);
 }
 
 /* ---------- 게임 공통 ---------- */
@@ -276,6 +313,7 @@ function startCards() {
 function renderCard() {
   const total = state.queue.length;
   const c = state.queue[state.idx];
+  const fk = figsOfCard(c.t);
   updateHud(total);
   $('hudScore').classList.add('hidden');
   $('hudCombo').classList.add('hidden');
@@ -283,14 +321,19 @@ function renderCard() {
     <div class="flip"><div class="flipinner" id="flipEl" onclick="flipCard()">
       <div class="face front"><div class="tlabel">용어</div><div class="term">${c.t}</div>
         <div class="hint">👆 탭하면 설명이 나와요</div></div>
-      <div class="face back"><div class="tlabel">설명</div><div class="def">${c.d}</div></div>
+      <div class="face back"><div class="tlabel">설명</div><div class="def">${c.d}</div>
+        ${fk.length ? '<div class="fignote">🖼️ 아래에 그림이 있어요</div>' : ''}</div>
     </div></div>
+    ${fk.length ? '<div class="cardfig hidden" id="cardFig"><div class="fighd">🖼️ 그림으로 보기</div>' + FIG.gallery(fk) + '</div>' : ''}
     <div class="row" style="gap:10px">
       <button class="btn ghost" style="flex:1" onclick="prevCard()" ${state.idx === 0 ? 'disabled' : ''}>← 이전</button>
       <button class="btn" style="flex:1" onclick="nextCard()">${state.idx === total - 1 ? '완료 ✓' : '다음 →'}</button>
     </div>`;
 }
-function flipCard() { $('flipEl').classList.toggle('flipped'); }
+function flipCard() {
+  var on = $('flipEl').classList.toggle('flipped');
+  var f = $('cardFig'); if (f) f.classList.toggle('hidden', !on);
+}
 function prevCard() { if (state.idx > 0) { state.idx--; renderCard(); } }
 function nextCard() {
   if (state.idx < state.queue.length - 1) { state.idx++; renderCard(); }

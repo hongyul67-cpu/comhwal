@@ -152,6 +152,17 @@
   .face .def{font-size:17px;line-height:1.6}
   .face .tlabel{font-size:12px;color:var(--pri2);font-weight:700;margin-bottom:10px}
 
+  /* 그림 (figs.js) — 단원의 「그림으로 먼저 보기」 · 카드 뒷면을 보면 카드 아래에 그림 */
+  .ufig{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+  .ufig summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;list-style:none}
+  .ufig summary::-webkit-details-marker{display:none}
+  .ufig summary::after{content:' ▾';color:var(--tx2)} .ufig:not([open]) summary::after{content:' ▸'}
+  .ufig summary small{font-weight:500;color:var(--tx2);font-size:12px}
+  .ufig figure.fig figcaption,.cardfig figure.fig figcaption{color:var(--tx2)}
+  .cardfig{margin:-4px 0 18px}
+  .cardfig .fighd{font-size:12px;color:var(--pri2);font-weight:700;margin:0 2px 8px}
+  .face .fignote{font-size:12px;color:var(--gold);margin-top:14px}
+
   /* 매칭 */
   .matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .mcol{display:flex;flex-direction:column;gap:10px}
@@ -219,6 +230,7 @@
       <div class="mode" onclick="startOX()"><div class="mico">⭕</div><div class="mnm">OX 퀴즈</div><div class="mds">빠른 판단 훈련<br>헷갈리는 개념 정리</div></div>
       <div class="mode" onclick="startMatch()"><div class="mico">🔗</div><div class="mnm">용어 매칭</div><div class="mds">용어↔설명 짝맞추기<br>기억력 게임</div></div>
     </div>
+    <div id="unitFigs"></div>
   </section>
 
   <!-- 게임 화면 -->
@@ -315,6 +327,9 @@
   }, 60);
 })();
 </script>
+<!-- 그림 — 공용 도우미(links/fig.js) + 이 도구의 그림 모음(figs.js). 개념 카드와 수업 슬라이드가 함께 쓴다 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <script src="data/comp.js"></script>
 <script src="data/excel.js"></script>
 <script src="data/access.js"></script>
