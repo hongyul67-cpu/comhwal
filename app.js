@@ -609,7 +609,7 @@ function finishQuizLike() {
       ${submitButtonHtml()}
       <div class="row" style="justify-content:center;margin-top:20px">
         ${state.unit ? '<button class="btn sec" onclick="openUnit(state.unit)">단원으로</button>'
-                     : '<button class="btn sec" onclick="goHome()">홈으로</button>'}
+                     : '<button class="btn sec" onclick="goHome()">🏠 처음으로</button>'}
         <button class="btn" onclick="retryMode()">다시 도전</button>
       </div>
     </div>`;
