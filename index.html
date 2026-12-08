@@ -10,7 +10,7 @@
   :root{
     --bg:#f6f7fb; --bg2:#eef1f7; --card:#ffffff; --card2:#f3f5fa;
     --line:#e8ebf2; --tx:#2b2f3a; --tx2:#5f667a; --pri:#4a7dff; --pri2:#3361e0;
-    --ok:#1e9e6f; --no:#e0405a; --warn:#ffb020; --gold:#f0a800;
+    --ok:#1e9e6f; --no:#e0405a; --warn:#ffb020; --gold:#f0a800;--goldtx:#a86f00;
     --sh:0 4px 0 #e8ebf2;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -30,7 +30,7 @@
     padding:3px 8px;border-radius:8px;font-weight:700}
   .spacer{flex:1}
   .xpwrap{text-align:right;font-size:12px;color:var(--tx2)}
-  .xpwrap b{color:var(--gold);font-size:14px}
+  .xpwrap b{color:var(--goldtx);font-size:14px}
 
   /* 과목 탭 */
   .subjects{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
@@ -105,7 +105,7 @@
   .hud .pgbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#9d6bff);width:0;transition:.3s}
   .hud .chip{font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);
     padding:6px 10px;border-radius:10px;white-space:nowrap}
-  .combo{color:var(--gold)}
+  .combo{color:var(--goldtx)}
 
   /* 퀴즈 카드 */
   .qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
@@ -161,7 +161,7 @@
   .ufig figure.fig figcaption,.cardfig figure.fig figcaption{color:var(--tx2)}
   .cardfig{margin:-4px 0 18px}
   .cardfig .fighd{font-size:12px;color:var(--pri2);font-weight:700;margin:0 2px 8px}
-  .face .fignote{font-size:12px;color:var(--gold);margin-top:14px}
+  .face .fignote{font-size:12px;color:var(--goldtx);margin-top:14px}
 
   /* 매칭 */
   .matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -195,9 +195,6 @@
 
   .footer{text-align:center;color:var(--tx2);font-size:12px;margin-top:30px;line-height:1.6}
 
-  /* 수업 슬라이드(board-pro, 어두운 칠판)는 예전 어두운 색 변수를 그대로 쓴다 — 칠판 그림이 이 변수로 그려짐 */
-  #bp,#bp-menu,.bp-ov{--bg:#0f1220;--bg2:#171b2e;--card:#1f2440;--card2:#262c4e;--line:#333a63;--tx:#eef1ff;--tx2:#a6adcf;
-      --pri:#4f7cff;--pri2:#6f95ff;--ok:#27c093;--no:#ff5a6a;--gold:#ffd23f;--grid:#141a33;--gridhead:#2a3157;--target:#3a2f13}
   /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
   .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
   .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
@@ -276,7 +273,7 @@
   <!-- 결과 -->
   <section id="result" class="hidden"></section>
 
-  <div class="footer">컴퓨터활용능력 1급 필기 · 개념 학습 게임<br>컴퓨터 일반 10단원 · 스프레드시트 6단원 · 데이터베이스 6단원</div>
+  <div class="footer">컴퓨터활용능력 1급 필기 · 개념 학습 게임<br>컴퓨터 일반 11단원 · 스프레드시트 6단원 · 데이터베이스 6단원</div>
 </div>
 
 <div class="toast" id="toast"></div>

@@ -672,7 +672,7 @@ var FIGS = (function () {
       var s = pc(66, 118, {}) + box(12, 146, 108, 30, { fill: '#fff', c: C.sub, label: 'www.school.kr', size: 13, b: 0 });
       s += server(240, 58, { fill: C.orangeL, c: C.orange }) + t(240, 104, 'DNS 서버', { a: 'm', size: 15, b: 1, c: C.orange, ans: true });
       s += server(414, 150, {}) + t(414, 196, '웹 서버', { a: 'm', size: 14, b: 1 }) + t(414, 216, '203.0.113.5', { a: 'm', size: 13, c: C.sub });
-      s += arrow(92, 96, 218, 50, { c: C.blue }) + F.num(140, 60, 1, { c: C.blue }) + t(150, 38, '이 이름의 IP는?', { size: 13 });
+      s += arrow(92, 96, 218, 50, { c: C.blue }) + F.num(140, 60, 1, { c: C.blue }) + t(34, 40, '이 이름의 IP는?', { size: 13 });
       s += arrow(222, 80, 96, 116, { c: C.green }) + F.num(160, 110, 2, { c: C.green }) + t(176, 128, '203.0.113.5', { size: 13, b: 1, c: C.green });
       s += arrow(96, 132, 390, 150, { c: C.ink }) + F.num(290, 152, 3, { c: C.ink }) + t(300, 176, 'IP 로 접속', { size: 13 });
       s += t(240, 240, '도메인 이름은 사람이 기억하기 쉬운 주소', { a: 'm', size: 13, c: C.sub });
@@ -1150,12 +1150,12 @@ var FIGS = (function () {
     draw: function () {
       var s = t(118, 22, 'Alt + Enter', { a: 'm', size: 16, b: 1, c: C.blue }) + t(362, 22, 'Ctrl + Enter', { a: 'm', size: 16, b: 1, c: C.green }) + divider(240, 12, 238);
       s += sheet(30, 40, [[''], [{ v: '경기기계\n공업고등학교', size: 14 }], ['']], { cw: 150, rh: 46 });
-      s += box(58, 66 + 46, 150, 46, { fill: 'none', c: C.blue, w: 2.4, r: 0 });
-      s += t(118, 226, '한 셀 안에서 줄이 바뀐다', { a: 'm', size: 13 });
+      s += box(58, 40 + 46 * 2, 150, 46, { fill: 'none', c: C.blue, w: 2.4, r: 0 });   /* 머리 줄도 46 — 2행 = 40+46×2 */
+      s += t(118, 248, '한 셀 안에서 줄이 바뀐다', { a: 'm', size: 13 });
       s += sheet(262, 40, [['완료', '완료'], ['완료', '완료'], ['완료', '완료']], { cw: 80, rh: 46 });
-      s += box(290, 66, 160, 138, { fill: 'none', c: C.green, w: 2.4, r: 0 });
-      s += t(362, 226, '범위를 잡고 한 번 입력', { a: 'm', size: 13 });
-      return F.svg(480, 244, s);
+      s += box(290, 40 + 46, 160, 138, { fill: 'none', c: C.green, w: 2.4, r: 0 });
+      s += t(362, 248, '범위를 잡고 한 번 입력', { a: 'm', size: 13 });
+      return F.svg(480, 262, s);
     } },
 
   ctrlmove: { cards: ['셀 빠른 이동'],
@@ -1359,8 +1359,8 @@ var FIGS = (function () {
       s += sheet(40, 70, rows, { cw: 90, rh: 32 });
       [1, 2, 3].forEach(function (n, i) { s += t(40 + 28 + 45 + i * 90, 64, n + '열', { a: 'm', size: 13, b: 1, c: C.purple }); });
       var cx0 = 40 + 28 + 45, y0 = 70 + 26;
-      s += arrow(cx0 - 30, y0 + 40, cx0 - 30, y0 + 90, { c: C.blue, w: 2 }) + t(362, 90, '① 첫 열에서 찾기', { size: 14, c: C.blue, b: 1 });
-      s += arrow(cx0 + 24, y0 + 88, cx0 + 150, y0 + 88, { c: C.orange, w: 2.4 }) + t(362, 116, '② 3번째 열 → 300', { size: 14, b: 1, c: C.orange });
+      s += arrow(cx0 - 30, y0 + 40, cx0 - 30, y0 + 90, { c: C.blue, w: 2 }) + t(348, 90, '① 첫 열에서 찾기', { size: 14, c: C.blue, b: 1 });
+      s += arrow(cx0 + 24, y0 + 88, cx0 + 150, y0 + 88, { c: C.orange, w: 2.4 }) + t(348, 116, '② 3번째 열 → 300', { size: 14, b: 1, c: C.orange })   /* 오른쪽 끝이 잘려 왼쪽으로 (12-08 검수) */;
       s += box(360, 170, 110, 60, { fill: C.grayL, c: C.sub, r: 6 }) + t(415, 188, '0', { a: 'm', size: 16, b: 1, halo: false }) + t(415, 210, '정확히 일치', { a: 'm', size: 13, halo: false, ans: true });
       s += t(240, 262, '표 범위는 $ 로 고정 · 가로 표는 HLOOKUP', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 278, s);
@@ -1700,7 +1700,7 @@ var FIGS = (function () {
       s += mini(30, 40, 176, 120);
       s += box(30, 166, 58, 22, { fill: C.grayL, c: C.sub, r: 2, w: 1, label: 'Sheet1', size: 12 }) + box(88, 166, 58, 22, { fill: C.blueL, c: C.blue, r: 2, w: 1.6, label: 'Chart1', size: 12 });
       s += t(118, 208, '새 차트 시트(탭)', { a: 'm', size: 14, b: 1 });
-      s += sheet(262, 40, [['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], { cw: 54, rh: 28, rn: 22 });
+      s += sheet(262, 40, [['', '', ''], ['', '', ''], ['', '', '']], { cw: 54, rh: 28, rn: 22 });   /* 4행이 Sheet1 탭에 가려 3행으로 (12-08 검수) */
       s += mini(318, 76, 130, 84);
       s += box(262, 166, 58, 22, { fill: C.greenL, c: C.green, r: 2, w: 1.6, label: 'Sheet1', size: 12 });
       s += t(362, 208, '지금 시트 위에', { a: 'm', size: 14, b: 1 });
