@@ -190,7 +190,7 @@ function bdSlide(s) {
   var o = {}; for (var k in s) o[k] = s[k];
   o.anse = (s.anse || '') + '<a href="' + bdRc(s.go[1]) + '" target="_blank" rel="noopener" ' +
     'style="display:block;text-align:center;margin-top:12px;padding:11px;border-radius:11px;' +
-    'background:linear-gradient(135deg,#0e9f6e,#3ad995);color:#062a1c;font-weight:800;' +
+    'background:linear-gradient(135deg,#0e9f6e,#3ad995);color:#e6f7ee;font-weight:800;' +
     'text-decoration:none">' + s.go[0] + ' ↗</a>';
   return o;
 }
