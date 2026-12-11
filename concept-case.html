@@ -19,18 +19,93 @@
  #worksheet .model .wide{overflow:visible}
  #worksheet .model .tables{grid-template-columns:1fr 1fr}
 }
+</style><style>
+@media screen{
+.weekbox{margin:1.2rem 0 .5rem;padding:clamp(12px,2vw,22px);border-left:4px solid #236b71;border-radius:6px;background:#fff;color:#173443;overflow-wrap:anywhere;min-width:0}
+.weekbox h4{font-size:1.09em;margin:0 0 .65rem}
+.weekbox .lab-actions{display:flex;gap:.5rem;flex-wrap:wrap;padding:.55rem 0}
+.weekbox .lab-actions a,.answer-route a,.quick a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #9fbec7;padding:.44rem .7rem;background:#f6fafb;color:#134b66;border-radius:9px;text-underline-offset:3px;line-height:1.35}
+.weekbox table{font-size:1rem;min-width:0;width:100%;border-collapse:collapse}
+.weekbox td,.weekbox th{min-width:0;white-space:normal;word-break:normal;overflow-wrap:anywhere;border:1px solid #91a8b2;padding:6px}
+.weekbox th{background:#e9f1f4}
+.weekbox .reference{overflow-x:auto;margin-bottom:1rem}
+.weekbox summary{cursor:pointer;padding:.65rem 0;font-weight:700}
+.weekbox details{border-top:1px solid #bacbd1}
+.weekbox .question{background:#fff6da;padding:12px;border-radius:6px}
+.answer-route{margin:1.2rem 0 .2rem}
+.quick:target,.answer-route:target{background:#f5fbfb;outline:2px solid #35716f;outline-offset:2px}
+.quick,.answer-route,#slides{scroll-margin-top:90px}
+.quick small{font-size:.94rem}
+@media(max-width:700px){.weekbox .reference table{min-width:440px}.weekbox{margin:.8rem -4px;padding:12px}.weekbox .reference{padding-bottom:5px}.weekbox table{font-size:15px}}
+}
 </style></head>
 <body><main><header><a href="index.html">컴활 1급 개념게임 홈</a><p>컴활 1급 · 집중 수업 1~2차시 · 학기 편성 1~4주</p><h1>필기 개념을 사례와 연결하기</h1><p>필기에서 자주 헷갈리는 자료형, 참조, 정렬과 필터, 기본 키를 생산일보에서 직접 확인합니다. 틀린 결과가 나온 조건을 찾아 무엇을 바꾸면 되는지 오답 조건표로 정리하세요.</p><p class="screen">필기 개념게임의 스프레드시트·데이터베이스 단원을 풀기 전이나 틀린 뒤에 쓰세요. 생산 자료는 수업용 가상 자료입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#refs">수식 복사해 보기</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
-<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>보이는 글자와 들어 있는 자료형은 다르다</h3><p>엑셀은 숫자와 날짜를 <b>계산할 수 있는 값</b>으로, 나머지를 <b>문자</b>로 다룹니다. 따로 맞춤을 정하지 않으면 값은 오른쪽, 문자는 왼쪽에 놓입니다. 문자로 들어간 숫자는 SUM에서 빠지고, 오름차순 정렬에서는 값 뒤로 갑니다.</p><p>시범: 온도 기록 18, 21, '19(문자)의 SUM은 39입니다. 세 번째 칸을 숫자로 바꾸면 58이 됩니다.</p><p><b>날짜가 왼쪽에 붙어 있으면 무조건 문자일까요? 어떻게 확인할까요?</b></p></article>
-<article class="slide" hidden><small>2주 · 1차시</small><h3>복사하면 주소가 따라 움직인다</h3><p><b>상대 참조</b> A1은 복사한 만큼 움직이고, <b>절대 참조</b> $A$1은 그대로 있습니다. <b>혼합 참조</b>는 $가 붙은 쪽만 고정합니다(A$1은 행, $A1은 열). 여러 행이 한 칸을 함께 쓰면 그 칸을 고정합니다.</p><p>시범: 환율이 G1 한 칸에 있을 때 첫 행에 =D4*$G$1을 넣고 내리면 둘째 행은 =D5*$G$1입니다. G1은 남고 D만 내려갑니다.</p><p><b>구구단 표처럼 왼쪽 열과 위쪽 행을 곱할 때는 $를 어디에 붙일까요?</b></p></article>
-<article class="slide" hidden><small>3주 · 1차시</small><h3>필터는 숨기고, 정렬은 순서를 바꾼다</h3><p><b>필터</b>는 조건에 맞지 않는 행을 잠시 숨길 뿐 지우지 않습니다. <b>정렬</b>은 모든 행을 남긴 채 순서만 바꿉니다. SUM은 숨은 행도 더하고, <b>SUBTOTAL(9, 범위)</b>은 필터로 보이는 행만 더합니다.</p><p>시범: 출고 20건 가운데 5건만 필터로 보이게 해도 SUM은 20건의 합입니다. 필터를 해제하면 20건이 다시 보입니다.</p><p><b>필터를 건 채로 자료를 복사하면 몇 건이 붙을까요?</b></p></article>
-<article class="slide" hidden><small>4주 · 1차시</small><h3>기본 키는 한 줄을 하나로 정한다</h3><p><b>기본 키</b>는 값이 <b>겹치지 않고 비어 있지 않은</b> 필드(또는 필드 묶음)입니다. 지금 자료에 우연히 겹치지 않는다고 고르지 않고, 앞으로 같은 값이 들어올 수 있는지 반례를 만들어 봅니다.</p><p>시범: 공구 대여표에서 「학번」을 키로 하면 한 학생이 두 번 빌릴 때 겹칩니다. 「대여번호」는 빌릴 때마다 새로 붙습니다.</p><p><b>여러 필드를 묶으면 늘 기본 키가 될까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>보이는 글자와 들어 있는 자료형은 다르다</h3><p>엑셀은 숫자와 날짜를 <b>계산할 수 있는 값</b>으로, 나머지를 <b>문자</b>로 다룹니다. 따로 맞춤을 정하지 않으면 값은 오른쪽, 문자는 왼쪽에 놓입니다. 문자로 들어간 숫자는 SUM에서 빠지고, 오름차순 정렬에서는 값 뒤로 갑니다.</p><p>시범: 온도 기록 18, 21, '19(문자)의 SUM은 39입니다. 세 번째 칸을 숫자로 바꾸면 58이 됩니다.</p><p><b>날짜가 왼쪽에 붙어 있으면 무조건 문자일까요? 어떻게 확인할까요?</b></p>
+<aside class="weekbox">
+<h4>1주 활동 · 입력 형식별 오답 조건표</h4>
+<p>정렬 전에 원본을 복사합니다. 작업일 하나만 정렬하면 전표번호가 뒤섞이니 표 전체를 선택하세요. ISTEXT로 날짜와 수량을 확인하고 정렬 순서와 합계를 다시 기록하세요.</p>
+<div class="lab-actions"><a href="handout/w01.html">1주 유인물</a><a href="handout/m1-plus.html">쉬운 단계와 심화</a><a href="#quick-1">1주 확인 연습</a></div>
+<p><a href="index.html?board=1">기존 전자칠판</a> · 수업 슬라이드 열기 → ② 스프레드시트 → 「함수 — 이 열 개면 실기의 대부분이 풀린다」</p>
+<div class="reference"><p class="hd-cap">자료 1 · 2027년 3월 입고표 · 기본 맞춤에서 왼쪽은 ◁, 오른쪽은 ▷입니다. 단위는 개입니다.</p><table><thead><tr><th>전표</th><th>작업일</th><th>수량</th><th>날짜 오름차순에서</th></tr></thead><tbody><tr><th>W1 · W2</th><td>3/9 ▷ · 3/2 ▷</td><td>30 ▷ · 25 ▷</td><td>W2가 첫째</td></tr><tr><th>W3 · W4</th><td>3/5 ◁ · 3/12 ▷</td><td>40 ▷ · 15 ◁</td><td>W3이 마지막</td></tr><tr><th>W5 · W6</th><td>3/1 ◁ · 3/7 ▷</td><td>20 ▷ · 10 ▷</td><td>W5가 다섯째</td></tr><tr><th>현재 표시</th><td>전체 6행</td><td>SUM 합계 125</td><td>작업일 열로 정렬</td></tr></tbody></table></div>
+<h4>4번 시범 · 입고량이 12, 문자 8, 5라면 SUM과 손 계산은 왜 다를까요?</h4>
+<div class="reference"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>문자 8이 섞임</th><td>SUM은 12+5, 손 계산은 12+8+5</td><td>17개와 25개</td></tr></tbody></table></div>
+<p class="question"><b>짝과 확인</b>　화면에 똑같이 보이는 날짜를 정렬했는데 왜 1일이 뒤로 갈까요?</p>
+<details><summary>ITQ와 함께 쓰는 P2 포장일보 연습 · 시작 파일과 완성 예시</summary>
+<p>P2 연습에서 B6:B7을 날짜순으로 정렬하고 C열 전표가 같이 움직이는지 확인하세요.</p><p>이틀 생산량·불량은 ITQ 포장일보와 같습니다. 단가와 검사 한도는 이 연습에서만 씁니다. 본 과제는 아래의 개념 확인 파일로 하세요.</p>
+<div class="lab-actions"><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-start_v1.xlsx" download>연습 시작 파일</a><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-finish_v1.xlsx" download>연습 완성 예시</a></div></details>
+<p><b>본 과제</b>　유인물 7번에 근거를 적고 아래의 과제 칸으로 옮기세요. 유인물을 모아 두세요.</p>
+<div class="lab-actions"><a href="files/concept-case.xlsx" download>개념 확인 원자료</a><a href="#response-1">과제 1번 1주 · 입력 형식별 오답 조건표</a></div>
+</aside></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>복사하면 주소가 따라 움직인다</h3><p><b>상대 참조</b> A1은 복사한 만큼 움직이고, <b>절대 참조</b> $A$1은 그대로 있습니다. <b>혼합 참조</b>는 $가 붙은 쪽만 고정합니다(A$1은 행, $A1은 열). 여러 행이 한 칸을 함께 쓰면 그 칸을 고정합니다.</p><p>시범: 환율이 G1 한 칸에 있을 때 첫 행에 =D4*$G$1을 넣고 내리면 둘째 행은 =D5*$G$1입니다. G1은 남고 D만 내려갑니다.</p><p><b>구구단 표처럼 왼쪽 열과 위쪽 행을 곱할 때는 $를 어디에 붙일까요?</b></p>
+<aside class="weekbox">
+<h4>2주 활동 · 상대·절대 참조 비교 통합문서</h4>
+<p>먼저 C4를 C7까지 복사했을 때 각 단가 주소를 말하세요. 수식 입력줄에서 C5~C7을 확인하고 E2를 고정한 뒤 같은 칸을 다시 비교하세요.</p>
+<div class="lab-actions"><a href="handout/w02.html">2주 유인물</a><a href="handout/m1-plus.html">쉬운 단계와 심화</a><a href="#quick-2">2주 확인 연습</a><a href="#refs">수식 복사 실험</a></div>
+<p><a href="index.html?board=1">기존 전자칠판</a> · 수업 슬라이드 열기 → ② 스프레드시트 → 「셀 참조 — $ 가 붙은 쪽은 안 움직인다」</p>
+<div class="reference"><p class="hd-cap">자료 2 · 가공비 계산 · E2는 공통 단가 500원, E3은 글자 ‘원’입니다. C4의 =B4*E2를 아래로 복사했습니다.</p><table><thead><tr><th>행</th><th>B 수량(개)</th><th>C 복사 결과(원)</th><th>E열 내용</th></tr></thead><tbody><tr><th>4</th><td>10</td><td>5,000</td><td>600</td></tr><tr><th>5</th><td>20</td><td>#VALUE!</td><td>빈칸</td></tr><tr><th>6</th><td>30</td><td>18,000</td><td>빈칸</td></tr><tr><th>7</th><td>40</td><td>0</td><td>빈칸</td></tr></tbody></table></div>
+<h4>4번 시범 · =A3*$D$1을 두 행 아래로 복사하면 어떻게 바뀔까요?</h4>
+<div class="reference"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>A3과 $D$1</th><td>수량만 두 행 이동</td><td>=A5*$D$1</td></tr></tbody></table></div>
+<p class="question"><b>짝과 확인</b>　오류 메시지가 없는 C6도 수식 입력줄에서 확인해야 하는 까닭은 무엇일까요?</p>
+<details><summary>ITQ와 함께 쓰는 P2 포장일보 연습 · 시작 파일과 완성 예시</summary>
+<p>P2의 H6에 =E6*$C$10을 넣어 H7에 복사해 보세요. 5주에 이 식을 행별 단가 방식으로 바꿉니다.</p><p>이틀 생산량·불량은 ITQ 포장일보와 같습니다. 단가와 검사 한도는 이 연습에서만 씁니다. 본 과제는 아래의 개념 확인 파일로 하세요.</p>
+<div class="lab-actions"><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-start_v1.xlsx" download>연습 시작 파일</a><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-finish_v1.xlsx" download>연습 완성 예시</a></div></details>
+<p><b>본 과제</b>　유인물 7번에 근거를 적고 아래의 과제 칸으로 옮기세요. 유인물을 모아 두세요.</p>
+<div class="lab-actions"><a href="files/concept-case.xlsx" download>개념 확인 원자료</a><a href="#response-2">과제 2번 2주 · 상대·절대 참조 비교</a></div>
+</aside></article>
+<article class="slide" hidden><small>3주 · 1차시</small><h3>필터는 숨기고, 정렬은 순서를 바꾼다</h3><p><b>필터</b>는 조건에 맞지 않는 행을 잠시 숨길 뿐 지우지 않습니다. <b>정렬</b>은 모든 행을 남긴 채 순서만 바꿉니다. SUM은 숨은 행도 더하고, <b>SUBTOTAL(9, 범위)</b>은 필터로 보이는 행만 더합니다.</p><p>시범: 출고 20건 가운데 5건만 필터로 보이게 해도 SUM은 20건의 합입니다. 필터를 해제하면 20건이 다시 보입니다.</p><p><b>필터를 건 채로 자료를 복사하면 몇 건이 붙을까요?</b></p>
+<aside class="weekbox">
+<h4>3주 활동 · 정렬·필터 혼동 수정표</h4>
+<p>품목을 커버로 필터하기 전에 전표 수와 합계를 적어 두세요. 필터를 풀고 전체 자료를 정렬해 보이는 행이 어떻게 달라지는지 비교하세요.</p>
+<div class="lab-actions"><a href="handout/w03.html">3주 유인물</a><a href="handout/m1-plus.html">쉬운 단계와 심화</a><a href="#quick-3">3주 확인 연습</a></div>
+<p><a href="index.html?board=1">기존 전자칠판</a> · 수업 슬라이드 열기 → ② 스프레드시트 → 「데이터 관리 — 정렬 · 필터 · 부분합 · 피벗」</p>
+<div class="reference"><p class="hd-cap">자료 3 · 검사 기록 · 수량은 C4:C15입니다. 필터 외에 직접 숨긴 행은 없습니다.</p><table><thead><tr><th>품목</th><th>전표 수</th><th>양품(개)</th><th>커버 필터 뒤</th></tr></thead><tbody><tr><th>커버</th><td>4</td><td>90</td><td>화면에 보임</td></tr><tr><th>받침</th><td>5</td><td>150</td><td>보이지 않음</td></tr><tr><th>클립</th><td>3</td><td>120</td><td>보이지 않음</td></tr><tr><th>현재 계산</th><td>SUM</td><td>360</td><td>SUBTOTAL(9,범위) 값은 90</td></tr></tbody></table></div>
+<h4>4번 시범 · 불량 전표만 남겼을 때 9건 중 2건이 보이면 나머지는 어디 있나요?</h4>
+<div class="reference"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>전체 9건, 표시 2건</th><td>조건에 맞지 않는 행 수는 9−2</td><td>숨은 전표 7건</td></tr></tbody></table></div>
+<p class="question"><b>짝과 확인</b>　필터를 풀었을 때 사라졌던 행이 돌아오는지 어디에서 확인할까요?</p>
+<details><summary>ITQ와 함께 쓰는 P2 포장일보 연습 · 시작 파일과 완성 예시</summary>
+<p>P2의 B5:K7 범위에 필터를 걸고 전표 PK08만 보인 뒤 다시 두 건으로 돌립니다.</p><p>이틀 생산량·불량은 ITQ 포장일보와 같습니다. 단가와 검사 한도는 이 연습에서만 씁니다. 본 과제는 아래의 개념 확인 파일로 하세요.</p>
+<div class="lab-actions"><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-start_v1.xlsx" download>연습 시작 파일</a><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-finish_v1.xlsx" download>연습 완성 예시</a></div></details>
+<p><b>본 과제</b>　유인물 7번에 근거를 적고 아래의 과제 칸으로 옮기세요. 유인물을 모아 두세요.</p>
+<div class="lab-actions"><a href="files/concept-case.xlsx" download>개념 확인 원자료</a><a href="#response-3">과제 3번 3주 · 정렬·필터 혼동 수정표</a></div>
+</aside></article>
+<article class="slide" hidden><small>4주 · 1차시</small><h3>기본 키는 한 줄을 하나로 정한다</h3><p><b>기본 키</b>는 값이 <b>겹치지 않고 비어 있지 않은</b> 필드(또는 필드 묶음)입니다. 지금 자료에 우연히 겹치지 않는다고 고르지 않고, 앞으로 같은 값이 들어올 수 있는지 반례를 만들어 봅니다.</p><p>시범: 공구 대여표에서 「학번」을 키로 하면 한 학생이 두 번 빌릴 때 겹칩니다. 「대여번호」는 빌릴 때마다 새로 붙습니다.</p><p><b>여러 필드를 묶으면 늘 기본 키가 될까요?</b></p>
+<aside class="weekbox">
+<h4>4주 활동 · 키 선택 근거 카드</h4>
+<p>같은 날짜 전표를 모아 라인과 품목까지 같은 두 건을 찾습니다. 두 건을 한 건으로 처리하면 수량에서 얼마가 빠질지 짝에게 설명하세요.</p>
+<div class="lab-actions"><a href="handout/w04.html">4주 유인물</a><a href="handout/m1-plus.html">쉬운 단계와 심화</a><a href="#quick-4">4주 확인 연습</a></div>
+<p><a href="index.html?board=1">기존 전자칠판</a> · 수업 슬라이드 열기 → ③ 데이터베이스 (1급) → 「기본키와 외래키 — 표를 잇는 고리」</p>
+<div class="reference"><p class="hd-cap">자료 4 · 포장 라인 전표 · 끝 숫자는 당일 발행 순서입니다. 쉼표로 나뉜 번호는 서로 다른 전표입니다.</p><table><thead><tr><th>작업일</th><th>전표번호</th><th>라인</th><th>품목</th><th>개수</th></tr></thead><tbody><tr><th>3/1</th><td>D-0301-1, D-0301-2</td><td>둘 다 L1</td><td>둘 다 P-10</td><td>20, 15</td></tr><tr><th>3/1</th><td>D-0301-3</td><td>L2</td><td>P-20</td><td>30</td></tr><tr><th>3/2</th><td>D-0302-1</td><td>L1</td><td>P-10</td><td>25</td></tr><tr><th>3/2</th><td>D-0302-2, D-0302-3</td><td>둘 다 L2</td><td>P-10, P-30</td><td>20, 10</td></tr></tbody></table></div>
+<h4>4번 시범 · 작업자 이름이 둘 다 김준이고 사번은 32와 48이라면 어떤 값을 쓸까요?</h4>
+<div class="reference"><table><thead><tr><th>살펴본 말·수</th><th>생각한 순서</th><th>쓴 답</th></tr></thead><tbody><tr><th>이름이 같음</th><td>사번은 다르고 빈 값이 없음</td><td>사번으로 구분</td></tr></tbody></table></div>
+<p class="question"><b>짝과 확인</b>　지금 우연히 모두 다른 수량을 기본 키로 삼으면 내일 어떤 문제가 생길까요?</p>
+<details><summary>ITQ와 함께 쓰는 P2 포장일보 연습 · 시작 파일과 완성 예시</summary>
+<p>P2의 PK08과 PK09를 비교합니다. 두 행에서 라인만으로 각 행을 구분할 수 있나요?</p><p>이틀 생산량·불량은 ITQ 포장일보와 같습니다. 단가와 검사 한도는 이 연습에서만 씁니다. 본 과제는 아래의 개념 확인 파일로 하세요.</p>
+<div class="lab-actions"><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-start_v1.xlsx" download>연습 시작 파일</a><a href="https://hongyul67-cpu.github.io/comhwal-excel/files/P2-week-finish_v1.xlsx" download>연습 완성 예시</a></div></details>
+<p><b>본 과제</b>　유인물 7번에 근거를 적고 아래의 과제 칸으로 옮기세요. 기록을 모아 답안 파일을 제출하세요.</p>
+<div class="lab-actions"><a href="files/concept-case.xlsx" download>개념 확인 원자료</a><a href="#response-4">과제 4번 4주 · 키 선택 근거 카드</a></div>
+</aside></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
 <section id="refs"><h2>수식을 복사해 보기</h2><p>C5 칸의 수식 안에 있는 주소를 고르고 복사할 칸을 누르세요. <b>$</b>가 붙은 쪽은 움직이지 않습니다.</p><div class="controls"><button type="button" class="refpick" data-ref="E2" aria-pressed="true">=B5*E2</button><button type="button" class="refpick" data-ref="E$2" aria-pressed="false">=B5*E$2</button><button type="button" class="refpick" data-ref="$E2" aria-pressed="false">=B5*$E2</button><button type="button" class="refpick" data-ref="$E$2" aria-pressed="false">=B5*$E$2</button></div><div class="controls" style="margin-top:.5rem"><button type="button" class="refgo" data-go="0,1">C6에 복사</button><button type="button" class="refgo" data-go="0,4">C9에 복사</button><button type="button" class="refgo" data-go="1,0">D5에 복사</button><button type="button" class="refgo" data-go="1,2">D7에 복사</button></div><p id="refnote" role="status">아직 복사하지 않았습니다.</p></section>
-<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="범위 안의 문자 30은 더하지 않습니다."><small>1주 · 합계</small><p><b>칸에 10, 20, '30(문자)이 있다. SUM의 결과는?</b></p><button type="button">60</button><button type="button">30</button><p role="status"></p></div>
-<div class="quick" data-correct="0" data-explanation="행에 $가 붙어 있어 아래로 복사해도 2행이 그대로입니다."><small>2주 · 혼합 참조</small><p><b>C5의 수식 =A$2를 C8로 복사하면?</b></p><button type="button">=A$2</button><button type="button">=A$5</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="오른쪽으로 한 칸, 아래로 한 칸 움직이므로 열과 행이 모두 바뀝니다."><small>2주 · 상대 참조</small><p><b>C5의 수식 =B5를 D6으로 복사하면?</b></p><button type="button">=B6</button><button type="button">=C6</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="필터는 행을 숨길 뿐입니다. 해제하면 50건이 모두 보입니다."><small>3주 · 필터</small><p><b>50건에서 조건에 맞는 8건만 보이게 했다. 자료에 남아 있는 건수는?</b></p><button type="button">8건</button><button type="button">50건</button><p role="status"></p></div>
-<div class="quick" data-correct="0" data-explanation="한 사람이 여러 번 점검할 수 있으므로 이름은 겹칩니다."><small>4주 · 기본 키</small><p><b>설비 점검표의 기본 키로 알맞은 것은?</b></p><button type="button">점검번호</button><button type="button">점검한 사람</button><p role="status"></p></div></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" id="quick-1" data-correct="1" data-explanation="범위 안의 문자 30은 더하지 않습니다."><small>1주 · 합계</small><p><b>칸에 10, 20, '30(문자)이 있다. SUM의 결과는?</b></p><button type="button">60</button><button type="button">30</button><p role="status"></p><a href="handout/w01.html">1주 유인물</a> <a href="#response-1">과제 칸</a></div><div class="quick" id="quick-2" data-correct="0" data-explanation="행에 $가 붙어 있어 아래로 복사해도 2행이 그대로입니다."><small>2주 · 혼합 참조</small><p><b>C5의 수식 =A$2를 C8로 복사하면?</b></p><button type="button">=A$2</button><button type="button">=A$5</button><p role="status"></p><a href="handout/w02.html">2주 유인물</a> <a href="#response-2">과제 칸</a></div><div class="quick" data-correct="1" data-explanation="오른쪽으로 한 칸, 아래로 한 칸 움직이므로 열과 행이 모두 바뀝니다."><small>2주 · 상대 참조</small><p><b>C5의 수식 =B5를 D6으로 복사하면?</b></p><button type="button">=B6</button><button type="button">=C6</button><p role="status"></p></div><div class="quick" id="quick-3" data-correct="1" data-explanation="필터는 행을 숨길 뿐입니다. 해제하면 50건이 모두 보입니다."><small>3주 · 필터</small><p><b>50건에서 조건에 맞는 8건만 보이게 했다. 자료에 남아 있는 건수는?</b></p><button type="button">8건</button><button type="button">50건</button><p role="status"></p><a href="handout/w03.html">3주 유인물</a> <a href="#response-3">과제 칸</a></div><div class="quick" id="quick-4" data-correct="0" data-explanation="한 사람이 여러 번 점검할 수 있으므로 이름은 겹칩니다."><small>4주 · 기본 키</small><p><b>설비 점검표의 기본 키로 알맞은 것은?</b></p><button type="button">점검번호</button><button type="button">점검한 사람</button><p role="status"></p><a href="handout/w04.html">4주 유인물</a> <a href="#response-4">과제 칸</a></div></div></section>
 <section id="worksheet"><h2>생산일보로 확인하는 필기 개념 학습지</h2><p class="paper">컴활 1급 1~2차시 · 1~4주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="tables"><div><table><caption>㉮ 1주 · 엑셀 화면에 보이는 모습</caption><thead><tr><th>전표</th><th>작업일</th><th>수량</th></tr></thead><tbody><tr><td>W1</td><td style="text-align:right">2027-03-09</td><td style="text-align:right">30</td></tr><tr><td>W2</td><td style="text-align:right">2027-03-02</td><td style="text-align:right">25</td></tr><tr><td>W3</td><td style="text-align:left">2027-03-05</td><td style="text-align:right">40</td></tr><tr><td>W4</td><td style="text-align:right">2027-03-12</td><td style="text-align:left">15</td></tr><tr><td>W5</td><td style="text-align:left">2027-03-01</td><td style="text-align:right">20</td></tr><tr><td>W6</td><td style="text-align:right">2027-03-07</td><td style="text-align:right">10</td></tr><tr><th colspan="2">=SUM(C4:C9)</th><td style="text-align:right">125</td></tr></tbody></table><p>작업일 오름차순 정렬 결과: W2 → W6 → W1 → W4 → W5 → W3</p></div><div><table><caption>㉯ 2주 · 수식 =B4*E2 를 아래로 복사한 결과</caption><thead><tr><th>행</th><th>B 수량</th><th>C 금액</th><th>E</th></tr></thead><tbody><tr><td>2</td><td></td><td></td><td>500 (단가)</td></tr><tr><td>3</td><td></td><td></td><td>원</td></tr><tr><td>4</td><td>10</td><td>5,000</td><td>600</td></tr><tr><td>5</td><td>20</td><td>#VALUE!</td><td></td></tr><tr><td>6</td><td>30</td><td>18,000</td><td></td></tr><tr><td>7</td><td>40</td><td>0</td><td></td></tr></tbody></table></div></div><p><b>㉰ 3주 · 검사 전표 12건</b> 전체 양품 360개 · 커버 4건 90개. 커버만 필터했을 때 SUM은 360, SUBTOTAL(9, …)은 90</p><p>짝의 메모: 「필터를 걸었더니 나머지 8건이 지워졌다. 합계 360은 잘못된 값이다. 정렬을 해도 커버만 남는다.」</p><table class=""><caption>㉱ 4주 · 생산 전표</caption><thead><tr><th>전표번호</th><th>작업일</th><th>라인</th><th>품목</th><th>수량</th></tr></thead><tbody><tr><td>D-0301-1</td><td>3/1</td><td>L1</td><td>P-10</td><td>20</td></tr><tr><td>D-0301-2</td><td>3/1</td><td>L1</td><td>P-10</td><td>15</td></tr><tr><td>D-0301-3</td><td>3/1</td><td>L2</td><td>P-20</td><td>30</td></tr><tr><td>D-0302-1</td><td>3/2</td><td>L1</td><td>P-10</td><td>25</td></tr><tr><td>D-0302-2</td><td>3/2</td><td>L2</td><td>P-10</td><td>20</td></tr><tr><td>D-0302-3</td><td>3/2</td><td>L2</td><td>P-30</td><td>10</td></tr></tbody></table><table style="width:100%;margin-top:4mm"><caption>실습을 마치고 짝과 확인할 것</caption><tbody><tr><th>□ 날짜·수량 자료형</th><td style="padding:2mm">정렬 전후 처음과 끝 전표의 번호를 비교합니다.</td></tr><tr><th>□ 수식 복사</th><td style="padding:2mm">C4와 C7의 수식 입력줄을 비교하고 단가 주소에 밑줄을 긋습니다.</td></tr><tr><th>□ 정렬과 필터</th><td style="padding:2mm">필터를 해제하고 전체 건수와 합계를 다시 확인합니다.</td></tr><tr><th>□ 기본 키</th><td style="padding:2mm">같은 날 한 라인에서 발급한 전표끼리 비교합니다.</td></tr></tbody></table></div>
 <div class="task-row"><b>1주 · 입력 형식별 오답 조건표</b><p>㉮에서 문자로 들어간 칸을 찾고, 정렬 순서와 합계가 잘못된 까닭과 고친 뒤의 순서·합계를 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>2주 · 상대·절대 참조 비교</b><p>㉯의 C5·C6·C7이 실제로 어느 칸을 곱했는지 밝히고, C4에 넣을 바른 수식과 복사한 C7의 수식·값을 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
@@ -38,10 +113,10 @@
 <div class="task-row"><b>4주 · 키 선택 근거 카드</b><p>㉱에서 작업일, 작업일+라인, 작업일+라인+품목코드가 기본 키가 될 수 없는 반례를 전표번호로 들고, 알맞은 키와 근거를 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <button id="print" type="button">모듈 자료·기록지 A4 2쪽 인쇄</button></section>
 <section id="assignment"><h2>개인 파일 과제 · 오답 조건표</h2><a href="#worksheet">학습지의 자료 다시 보기</a><div class="handout"><p>주차별 시트에서 직접 정렬·복사·필터를 해 보고, 본 결과를 아래에 적으세요. 원래 파일은 그대로 두고 새 이름으로 저장합니다.</p><a class="download" href="files/concept-case.xlsx" download="1급_필기개념_생산일보_v1.xlsx">생산일보 개념 확인 엑셀 내려받기</a></div><form id="answer" data-tool="conceptcase" data-task="컴활 1급 1~2차시 · 필기 개념을 사례와 연결하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
-<label>1주 · 입력 형식별 오답 조건표<textarea name="part1" placeholder="문자로 들어간 칸 / 정렬에 생긴 일 / 합계에 생긴 일 / 고친 결과를 쓰세요." maxlength="800" required></textarea></label>
-<label>2주 · 상대·절대 참조 비교<textarea name="part2" placeholder="C5·C6·C7의 수식과 결과가 나온 까닭, 바른 수식을 쓰세요." maxlength="800" required></textarea></label>
-<label>3주 · 정렬·필터 혼동 수정표<textarea name="part3" placeholder="세 문장을 하나씩 고치고 해제 뒤의 행 수를 쓰세요." maxlength="800" required></textarea></label>
-<label>4주 · 키 선택 근거 카드<textarea name="part4" placeholder="후보마다 겹치는 두 줄을 쓰고, 고른 키의 근거를 쓰세요." maxlength="800" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 컴활 1급 개념게임 홈</a></nav></main><script>'use strict';
+<div class="answer-route" id="response-1"><a href="handout/w01.html">1주 유인물 7번</a> → 과제 1번</div><label>1주 · 입력 형식별 오답 조건표<textarea name="part1" placeholder="문자로 들어간 칸 / 정렬에 생긴 일 / 합계에 생긴 일 / 고친 결과를 쓰세요." maxlength="800" required></textarea></label>
+<div class="answer-route" id="response-2"><a href="handout/w02.html">2주 유인물 7번</a> → 과제 2번</div><label>2주 · 상대·절대 참조 비교<textarea name="part2" placeholder="C5·C6·C7의 수식과 결과가 나온 까닭, 바른 수식을 쓰세요." maxlength="800" required></textarea></label>
+<div class="answer-route" id="response-3"><a href="handout/w03.html">3주 유인물 7번</a> → 과제 3번</div><label>3주 · 정렬·필터 혼동 수정표<textarea name="part3" placeholder="세 문장을 하나씩 고치고 해제 뒤의 행 수를 쓰세요." maxlength="800" required></textarea></label>
+<div class="answer-route" id="response-4"><a href="handout/w04.html">4주 유인물 7번</a> → 과제 4번</div><label>4주 · 키 선택 근거 카드<textarea name="part4" placeholder="후보마다 겹치는 두 줄을 쓰고, 고른 키의 근거를 쓰세요." maxlength="800" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 컴활 1급 개념게임 홈</a></nav></main><script>'use strict';
 const slides = Array.from(document.querySelectorAll('.slide'));
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
@@ -56,7 +131,7 @@ function showSlide(index) {
 }
 prev.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
-showSlide(0);
+showSlide(Math.max(0,Math.min(slides.length-1,Number(new URLSearchParams(location.search).get('w'))-1))||0);
 
 const refPicks = document.querySelectorAll('.refpick');
 let refNow = 'E2';
@@ -117,4 +192,4 @@ form.addEventListener('submit', event => {
   document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 });</script>
 <script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>

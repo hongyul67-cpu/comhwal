@@ -365,5 +365,36 @@
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
-</body>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script>
+window.addEventListener('load',function(){
+ const node=document.querySelector('[data-lnav-home],.lnav-home,.boardbar,#openBoard')||document.querySelector('main h1,header h1,h1')
+ if(node && !document.getElementById('coursePapers')){
+ const panel=document.createElement('details')
+ panel.id='coursePapers'
+ panel.style.cssText='margin:14px auto;max-width:880px;background:#fff;color:#163746;border-radius:12px;line-height:1.7;padding:12px;box-sizing:border-box;text-align:left;'
+ panel.innerHTML='<summary style="cursor:pointer;font-weight:bold">컴활 1급 · 실습 파일과 주차별 유인물</summary><p><a style="color:#16546d" href="https://hongyul67-cpu.github.io/comhwal/files/computer1-lab.zip" download>1~17주 실습 파일 한 번에 받기 (ZIP)</a></p><p>압축을 푼 뒤 읽어주세요.txt에서 수업별 파일을 찾으세요.</p>'
+ const weeks=[['개념 확인',1,4,'comhwal'],['생산일보 함수',5,10,'comhwal-excel'],['액세스 질의',11,17,'comhwal-access']]
+ weeks.forEach(([title,a,b,site],idx)=>{
+ const line=document.createElement('div')
+ line.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px'
+ const titleTag=document.createElement('strong')
+ titleTag.textContent=title
+ line.append(titleTag)
+ for(let j=a;j<=b+1;j++){
+ const link=document.createElement('a')
+ link.href='https://hongyul67-cpu.github.io/'+site+'/handout/'+(j>b?'m'+(idx+1)+'-plus':'w'+String(j).padStart(2,'0'))+'.html'
+ link.textContent=j>b?'보충지':j+'주'
+ link.style.cssText='color:#16546d;display:inline-block;padding:9px 4px'
+ line.append(link)
+ }
+ panel.append(line)
+ })
+ node.insertAdjacentElement('afterend',panel)
+ }
+ if(new URLSearchParams(location.search).get('board')==='1'){
+ if(typeof openBoard==='function') openBoard();
+ }
+})
+</script></body>
 </html>
