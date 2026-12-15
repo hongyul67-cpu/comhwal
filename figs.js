@@ -149,7 +149,7 @@ var FIGS = (function () {
       s += arrow(368, 118, 396, 118, { c: C.blue }) + box(398, 94, 64, 48, { fill: C.greenL, c: C.green, label: 'CPU', size: 16 });
       s += t(430, 160, '차례로 꺼내\n실행', { a: 'm', size: 13, c: C.sub });
       s += t(360, 206, '프로그램도 메모리에 저장', { a: 'm', size: 14 }) +
-        t(360, 228, 'EDSAC 이 처음 도입 (폰노이만 제안)', { a: 'm', size: 13, c: C.blue, b: 1 });
+        t(360, 228, 'EDSAC · 케임브리지, 1949년', { a: 'm', size: 13, c: C.blue, b: 1 });
       return F.svg(480, 246, s);
     } },
 
@@ -234,14 +234,14 @@ var FIGS = (function () {
     draw: function () {
       var s = box(150, 12, 16, 16, { fill: C.orangeL, c: C.orange, r: 0, w: 1.2 }) + t(172, 20, '존 비트', { size: 14 }) +
         box(250, 12, 16, 16, { fill: C.blueL, c: C.blue, r: 0, w: 1.2 }) + t(272, 20, '데이터(숫자) 비트', { size: 14 });
-      var rows = [['BCD', 2, 4, '6비트 · 64가지'], ['ASCII', 3, 4, '7비트 · 128가지'], ['EBCDIC', 4, 4, '8비트 · 256가지'], ['유니코드', 0, 16, '16비트(2바이트)']];
+      var rows = [['BCD', 2, 4, '6비트 · 64가지'], ['ASCII', 3, 4, '7비트 · 128가지'], ['EBCDIC', 4, 4, '8비트 · 256가지'], ['UTF-16', 0, 16, '코드 단위 16비트']];
       rows.forEach(function (r, i) {
         var y = 44 + i * 52, cols = [];
         for (var k = 0; k < r[1] + r[2]; k++) cols.push(i === 3 ? 'purple' : (k < r[1] ? 'orange' : 'blue'));
         s += t(14, y + 8, r[0], { size: 16, b: 1 }) + t(14, y + 30, r[3], { size: 13, c: C.sub });
         for (var j = 0; j < cols.length; j++) s += box(134 + j * 20, y + 2, 20, 26, { fill: LIGHT[cols[j]], c: C[cols[j]], r: 0, w: 1.1 });
       });
-      s += t(134, 248, '전 세계 문자를 모두 같은 2바이트로', { size: 13, c: C.purple });
+      s += t(134, 248, '유니코드 코드 포인트 하나에 16비트 단위 1~2개', { size: 13, c: C.purple });
       return F.svg(480, 262, s);
     } },
 
@@ -1292,7 +1292,7 @@ var FIGS = (function () {
     } },
 
   array: { cards: ['배열 수식'],
-    cap: '배열 수식 — 여러 값을 한 번에 계산한다. Ctrl+Shift+Enter 로 넣으면 { } 가 붙는다 (숫자는 예시)',
+    cap: '기존 배열 수식은 Ctrl+Shift+Enter, 동적 배열은 Enter로 확정한다 (숫자는 예시)',
     draw: function () {
       var s = box(16, 12, 448, 32, { fill: '#fff', c: C.blue, r: 2, w: 1.8 }) + t(28, 28, 'fx', { size: 14, b: 1, c: C.sub, halo: false }) +
         t(60, 28, '{=SUM(B2:B4*C2:C4)}', { size: 16, b: 1, c: C.blue, halo: false });
@@ -1302,7 +1302,7 @@ var FIGS = (function () {
       s += t(X + 65, 104, '짝끼리 곱', { a: 'm', size: 13, b: 1, c: C.green });
       s += F.path('M' + (X + 106) + ',118 q10,0 10,10 v25 q0,8 8,8 q-8,0 -8,8 v25 q0,10 -10,10', { c: C.sub, w: 1.6 });
       s += box(X + 132, 146, 110, 44, { fill: C.orangeL, c: C.orange, label: '합 1300', size: 17 });
-      s += t(16, 230, 'Ctrl + Shift + Enter → 중괄호 { } 로 표시', { size: 14, b: 1, c: C.purple });
+      s += t(16, 230, '기존 방식은 Ctrl + Shift + Enter → 중괄호 { }', { size: 14, b: 1, c: C.purple });
       return F.svg(480, 248, s);
     } },
 
@@ -1459,7 +1459,7 @@ var FIGS = (function () {
     } },
 
   autofilter: { cards: ['자동 필터'],
-    cap: '자동 필터 — 머리글의 ▼ 로 조건을 건다. 같은 필드 안의 조건은 「또는」, 다른 필드끼리는 「그리고」',
+    cap: '자동 필터 — 머리글의 ▼ 로 조건을 건다. 한 열에서 체크한 값들은 「또는」, 다른 필드끼리는 「그리고」',
     draw: function () {
       var D = [['영업', '여', '1'], ['생산', '남', '0'], ['생산', '여', '1'], ['관리', '여', '0'], ['영업', '남', '0']];
       var s = '';
@@ -1545,7 +1545,7 @@ var FIGS = (function () {
 
   /* ─── 데이터 분석 ─── */
   pivot: { cards: ['피벗 테이블', '부분합 vs 피벗'],
-    cap: '피벗 테이블 — 필드를 필터·행·열·값 네 영역에 끌어 놓으면 요약표가 된다. 원본이 바뀌면 새로 고침 (숫자는 예시)',
+    cap: '피벗 테이블 — 필드를 필터·행·열·값 네 영역에 끌어 놓으면 요약표가 된다. 자동 갱신이 꺼져 있으면 새로 고침 (숫자는 예시)',
     draw: function () {
       var s = t(16, 20, '필드 목록', { size: 13, b: 1, c: C.sub });
       ['학과', '학년', '성별', '점수'].forEach(function (v, i) { s += box(16 + i * 50, 30, 46, 26, { fill: '#fff', c: C.sub, r: 4, w: 1.2, label: v, size: 13 }); });
@@ -1558,7 +1558,7 @@ var FIGS = (function () {
       s += grid(258, 70, [[{ v: '학년: 전체', fill: '#fff', size: 13, a: 's' }, '', '']], { cw: [80, 60, 60], rh: 26 });
       s += grid(258, 104, [[{ v: '합계', fill: C.grayL, b: 1 }, { v: '남', fill: C.grayL, b: 1 }, { v: '여', fill: C.grayL, b: 1 }],
         [{ v: '기계', b: 1 }, '170', '90'], [{ v: '전자', b: 1 }, '80', '150']], { cw: [80, 60, 60], rh: 30 });
-      s += t(362, 214, '원본이 바뀌면', { a: 'm', size: 13 }) + t(362, 234, '[새로 고침] 해야 반영', { a: 'm', size: 13, b: 1, c: C.red });
+      s += t(362, 214, '자동 갱신을 끄면', { a: 'm', size: 13 }) + t(362, 234, '[새로 고침] 해야 반영', { a: 'm', size: 13, b: 1, c: C.red });
       s += t(16, 240, '부분합은 정렬 뒤 그룹 소계 · 피벗은 자유롭게 배치', { size: 12, c: C.sub });
       return F.svg(480, 254, s);
     } },

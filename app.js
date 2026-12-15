@@ -49,10 +49,35 @@ function resolveWrong(w) {
   var unit = subj.units.filter(function (u) { return u.id === w.unitId; })[0];
   if (!unit) return null;
   var src = (w.kind === 'quiz')
-    ? (unit.quiz || []).filter(function (x) { return String(x.q).slice(0, 60) === w.q; })[0]
-    : (unit.ox || []).filter(function (x) { return String(x.s).slice(0, 60) === w.q; })[0];
+    ? (unit.quiz || []).filter(function (x) { return String(x.q).slice(0, 60) === String(w.q).slice(0, 60); })[0]
+    : (unit.ox || []).filter(function (x) { return String(x.s).slice(0, 60) === String(w.q).slice(0, 60); })[0];
   return src ? { w: w, unit: unit, src: src } : null;
 }
+// 예전 질문으로 남은 복습 기록도 새 문구로 풀고 지울 수 있게 연결한다.
+function migrateWrongQuestions() {
+  let changed = false;
+  SUBJECT_ORDER.forEach(sid => {
+    (DATA[sid]?.units || []).forEach(unit => {
+      ['quiz', 'ox'].forEach(kind => {
+        (unit[kind] || []).forEach(item => {
+          if (!item.previousQuestion) return;
+          const oldKey = wrongKey(sid, unit.id, kind, item.previousQuestion);
+          const entry = PROG.wrong[oldKey];
+          if (!entry) return;
+          const question = kind === 'quiz' ? item.q : item.s;
+          const newKey = wrongKey(sid, unit.id, kind, question);
+          if (oldKey === newKey) return;
+          PROG.wrong[newKey] = { ...entry, q: question };
+          delete PROG.wrong[oldKey];
+          changed = true;
+        });
+      });
+    });
+  });
+  if (changed) saveProg(PROG);
+}
+migrateWrongQuestions();
+
 // 복원 가능한 오답만 반환. 문제 텍스트가 바뀌어 못 찾는 옛 기록은 정리(자가 치유).
 function wrongList() {
   var out = [], pruned = false;
