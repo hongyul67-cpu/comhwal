@@ -5,7 +5,7 @@
   const roots=['comhwal','comhwal-excel','comhwal-access'];
   const pages=['concept-case','prod-tally','query-lab'];
   const names=['필기 사례','생산일보 집계','생산 기록 조회'];
-  const files=['concept-case.xlsx','prod-tally.xlsx','query-source.xlsx'];
+  const files=['concept-case_v2.xlsx','prod-tally.xlsx','query-source.xlsx'];
   const weekNames=["입력 형식별 오답 조건표", "상대·절대 참조 비교 통합문서", "정렬·필터 혼동 수정표", "키 선택 근거 카드", "행별 금액 수식 파일", "코드 조회 통합문서", "양품 수량·검산 셀", "세 경계값 판정표", "두 조건 집계 파일", "수정 전후 집계 통합문서", "원자료를 불러온 데이터베이스", "조건 질의와 전표 대조표", "기간 조건 질의문", "그룹 질의와 집계 차이 메모", "연결 질의 결과표", "최종 질의 파일과 검산 결과표", "독립 질의 파일과 인계 설명"];
   const practical=[
     [/IFERROR|SUMIFS|COUNTIFS|AVERAGEIFS/i,'09-ifs'],[/배열/,'07-array'],[/날짜|시간|재무/,'08-date'],[/문자열|글자를/,'05-text'],
