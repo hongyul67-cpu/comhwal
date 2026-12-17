@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터활용능력 1급 · 현장 미션</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153641;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{width:min(100%,950px);padding:18px;margin:auto}h1,h2,p{margin:0 0 6px}h1{font-size:clamp(21px,3.2vw,28px);letter-spacing:-.7px;line-height:1.35}small,.sub{color:#49626a;font-size:14px}header,.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.steps{font-weight:700;letter-spacing:1px;color:#17695b}
+#art{margin:13px 0 10px;background:#10343e;border-radius:13px;padding:16px;color:#ecffff}#art svg{width:100%;max-height:282px;display:block;margin:auto}svg text{font-family:system-ui,sans-serif;fill:currentColor;font-weight:bold}#art strong{color:#9af4d5}#art p{margin:4px 0}
+.grid,#panel,#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:9px}.tile,.cell{border:1px solid #d5e0e2;background:white;border-radius:12px;padding:12px}.cell{background:#1c4852;border-color:#39616b;text-align:center}.cell b{display:block;color:#a7f7dc;font-size:20px;line-height:1.35}.cell small{color:#ccdfdf}.tile .row{margin-top:6px;justify-content:center;flex-wrap:nowrap}.tile output{font-size:17px;text-align:center;font-weight:750;flex:1;min-width:0}.tile label{font-size:14px;color:#43636a;font-weight:bold}.tile button{width:42px;flex:none}.tile{display:flex;flex-direction:column;justify-content:space-between}button{font:700 16px system-ui;color:#114c49;background:#fff;border:1px solid #abc8c6;border-radius:10px;padding:7px;min-height:43px;cursor:pointer;touch-action:manipulation}button:hover{background:#e3f3ef}button:focus-visible,summary:focus-visible{outline:3px solid #cd741f}button:disabled{opacity:.47;cursor:default}button.on{background:#c6f1dc;border-color:#408c78}#actions{margin:12px 0}#actions button{flex:1}#actions .go{background:#117262;color:white;flex:2}#tip{border-radius:9px;padding:12px;background:#e2eceb;font-weight:600}#tip.warn,.bad{background:#ffebd5;color:#833914}#tip.good,.good{background:#daf3e7;color:#105b41}#results{margin:9px 0;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}#results div{font-size:14px;border-radius:10px;padding:8px}#results b{display:block}#memo{margin:12px 0;padding:12px;background:white;border-radius:12px}textarea{display:block;width:100%;font:inherit;margin:6px 0;padding:7px;border-radius:7px;border:1px solid #a6b9bd;resize:vertical}summary{cursor:pointer;color:#134d50;font-weight:bold}details{margin:12px 0}.board{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.board i{color:#a2eacf;font-style:normal}#art table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}#art th,#art td{padding:5px 3px;border-bottom:1px solid #55717a}#art tr.hit{background:#23685d}#art .amber{color:#ffce82}[hidden]{display:none!important}@media(max-width:560px){main{padding:10px}body{font-size:15px}#art{padding:10px}.grid,#panel{grid-template-columns:1fr 1fr;gap:6px}.tile,.cell{padding:8px}.tile .row{gap:3px}.tile button{width:35px;font-size:17px;padding:2px}.tile output{font-size:15px}.cell b{font-size:17px}.cell{font-size:14px}#art table{font-size:13px}#panel>.tile:only-child{grid-column:span 2}#actions button{font-size:14px}#art svg{max-height:240px}}
+</style><main><header><small>컴퓨터활용능력 1급 · 교실용 모의 실습</small><span class="steps" id="stage"></span></header><h1>생산일보와 출하 집계가 한 행만 다르다</h1><p id="task"></p><div id="art"></div><div class="row"><b id="role"></b><small id="tries"></small></div><div id="panel"></div>
+<div class="row" id="actions"><button id="undo">한 수 취소</button><button class="go" id="run">시운전</button><button id="new">처음부터</button></div>
+<div id="tip" role="status"></div><div id="results"></div>
+<div id="memo" hidden><b>짝에게 근거를 넘기기</b><p>포함해선 안 되는 전표가 왜 합계에 들어갔나?</p><textarea rows="2" aria-label="짝에게 남길 근거" maxlength="180" placeholder="바꾼 조건과 달라진 결과를 한 문장으로 남기거나 짝에게 말하세요."></textarea><button id="next">역할 바꿔 다음 도전 →</button></div><p id="prev" class="sub"></p><details><summary>막혔을 때 보는 힌트와 수업 방법</summary><p id="hint"></p><p>예측 담당이 먼저 결과를 말하고 조작 담당은 조건을 하나씩 바꿉니다. 다음 판에서는 역할을 바꿉니다. 이 활동은 연습용입니다. 실제 장비에 연결하지 않으며 기록은 이 화면에서만 유지됩니다.</p></details>
+</main><script>
+'use strict';
+const $=k=>document.getElementById(k),svg=(w,h,t)=>'<svg role="img" aria-label="현재 설정에 따른 모의 결과" viewBox="0 0 '+w+' '+h+'">'+t+'</svg>',tx=(x,y,t,c='#eaffff',f=15)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="color:'+c+'" font-size="'+f+'">'+t+'</text>',rect=(x,y,w,h,c='#2b5968')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>',ln=(x,y,u,v,c='#bfe6ee',w=2)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>', mint='#94f2ce',gold='#ffcb80',grid=a=>'<div class="grid">'+a.map(([l,v,z])=>'<div class="cell">'+l+'<b>'+v+'</b>'+(z?'<small>'+z+'</small>':'')+'</div>').join('')+'</div>',table=(head,rows,hit=()=>false)=>'<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>'<tr class="'+(hit(i)?'hit':'')+'">'+a.map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>',range=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i),yn=b=>b?'켜짐':'꺼짐';
+let level=0,S=[],base=[],history25=[],tries=0,done=false,prev='',last='',spec,frame;
+function make(l){
+ const factory=['1공장','2공장','전체'],out=['생산','출하'],day=['월','화','수'],src=[['월',1,1,12],['화',1,1,20],['화',2,1,8],['수',2,0,24],['월',2,1,5],['화',1,0,11],['수',1,0,7],['수',2,1,14],['월',1,0,17],['화',1,1,6]],order=[[0,1,1],[1,0,2],[2,1,0]][l];
+ const matches=([a,b,c])=>src.map(([d,p,o,x])=>(a===2||a+1===p)&&b===o&&day[c]===d);
+ const ask=matches(order),summary=m=>m.reduce((a,x,i)=>a+(x?src[i][3]:0),0)
+ return{task:day[order[2]]+'요일 '+factory[order[0]]+' '+out[order[1]]+' 수량을 집계하세요. 합계가 같아도 다른 전표를 넣으면 반려됩니다.',
+ controls:[['공장',factory],['처리',out],['요일',day]],start:[0,0,0],run:'생산일보 대조',hint:'조건을 하나씩 바꿀 때 남는 전표를 보세요. 같은 날 같은 공장이라도 처리 구분이 다르면 함께 더하지 않습니다. 두 전표가 같은 조건이면 두 수량을 모두 더합니다.',
+ view:s=>{let m=matches(s);
+ return{art:table(['번호','요일','공장','처리','수량','합산'],src.map(([d,p,o,x],i)=>[i+1,d,p,out[o],x,m[i]?'●':'—']),i=>m[i])+grid([['선택',m.filter(Boolean).length+'장'],['조건 합계',summary(m)+'개']]),
+ tests:[['빠진 전표',src.filter((_,i)=>!m[i]&&ask[i]).length,0,'요청한 공장·요일을 먼저 확인하세요.'],['더 들어간 전표',src.filter((_,i)=>m[i]&&!ask[i]).length,0,'포함된 전표 중 처리 구분과 공장이 다른 것이 있나요?'],['합계',summary(m),summary(ask),'같은 조건의 전표를 한 장 더 찾아보세요.']],win:'전표와 합계가 맞았습니다. 다른 날짜 자료를 받아도 유지할 조건을 말해 보세요.'}
+ }}}
+
+function start(l){
+ level=l;spec=make(l);base=spec.start.slice();S=base.slice();history25=[];tries=0;done=false;last='';
+ $('stage').textContent=['01　·　첫 가동','02　·　역할 교대','03　·　새 조건'][l];
+ $('role').textContent=l===1?'B 예측　A 조작':'A 예측　B 조작';
+ $('task').textContent=spec.task;$('hint').textContent=spec.hint;$('run').textContent=spec.run||'결과 확인';
+ $('prev').textContent=prev?'지난 판에 남긴 근거　'+prev:'';$('memo').hidden=true;$('memo').querySelector('textarea').value='';
+ $('tip').className='';$('tip').textContent=spec.open||'처음 설정에서 어떤 문제가 보이나요? 한 가지만 바꾸고 비교해 보세요.';
+ $('results').replaceChildren();$('panel').replaceChildren();document.querySelector('details').open=false;
+ spec.controls.forEach(([label,values],i)=>{
+ let box=document.createElement('div');box.className='tile';
+ box.innerHTML='<label>'+label+'</label><div class="row"><button id="d'+i+'" aria-label="'+label+' 이전">−</button><output id="v'+i+'"></output><button id="p'+i+'" aria-label="'+label+' 다음">＋</button></div>';
+ $('panel').append(box);
+ for(let [key,step]of [['d',-1],['p',1]])$(key+i).onclick=()=>{if(done)return;history25.push(S.slice());S[i]=(S[i]+step+values.length)%values.length;paint()}
+ });paint();window.scrollTo(0,0);
+}
+function paint(){
+ spec.controls.forEach(([label,values],i)=>{$('v'+i).textContent=values[S[i]];$('v'+i).dataset.tick=S[i];$('p'+i).disabled=$('d'+i).disabled=done});
+ $('undo').disabled=done||!history25.length;$('run').disabled=done||S.join(',')===last;$('tries').textContent='확인 '+tries+'회 · 조정 '+history25.length+'번';
+ frame=spec.view(S);$('art').innerHTML=frame.art;
+ if(last&&!done&&last!==S.join(',')){$('tip').textContent='새 설정이 그림에 반영됐어요. 아래는 직전 검사 기록입니다.';$('tip').className=''}
+}
+$('undo').onclick=()=>{if(!done&&history25.length){S=history25.pop();paint()}};
+$('run').onclick=()=>{
+ if(done||last===S.join(','))return;
+ let tests=frame.tests;tries++;last=S.join(',');let bad=tests.find(z=>z[1]!==z[2]);done=!bad;
+ $('results').innerHTML=tests.map(([l,x,y])=>'<div class="'+(x===y?'good':'bad')+'"><b>'+(x===y?'✓ ':'✕ ')+l+'</b>'+x+'</div>').join('');
+ $('tip').className=done?'good':'warn';$('tip').textContent=done?(level===2?'세 판 모두 해결! ':'해결! ')+frame.win:bad[0]+'에서 차이가 납니다. '+(bad[3]||frame.why);
+ if(done){$('memo').hidden=false;$('next').textContent=level===2?'다시 도전하기':'역할 바꿔 다음 도전 →'}
+ paint();if(innerWidth<620)$('tip').scrollIntoView({block:'nearest'});
+};
+$('next').onclick=()=>{if(!done)return;prev=level===2?'':$('memo').querySelector('textarea').value.trim();start((level+1)%3)};
+$('new').onclick=()=>{prev='';start(0)};start(0);
+</script></html>
