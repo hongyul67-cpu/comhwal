@@ -139,7 +139,7 @@
       ],
       ox: [
         { s: '증강 현실(AR)은 실제 화면 위에 가상의 정보를 겹쳐 보여 주는 기술이다.', a: true, ex: '맞습니다. 완전히 가상의 공간만 보여 주는 것은 가상 현실(VR)입니다.' },
-        { s: '빅데이터의 특징 3V는 크기(Volume)·속도(Velocity)·다양성(Variety)이다.', a: true, ex: '맞습니다.' },
+        { s: '빅데이터의 특징 3V는 크기(Volume)·속도(Velocity)·다양성(Variety)이다.', a: true, ex: 'Volume은 데이터의 양, Velocity는 생성·처리 속도, Variety는 표·영상 등 데이터 형태의 다양성을 뜻합니다.' },
       ],
     });
   }
