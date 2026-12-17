@@ -39,9 +39,82 @@ textarea{display:block;width:100%;resize:vertical;font-size:15px;font-weight:500
 @media(prefers-reduced-motion:no-preference){#res>div{animation:reveal .24s ease-out both}#checkbar span{transition:width .4s}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:10px}.box{padding:11px}:is(#art,#enlarged){padding:10px}#panel{gap:7px}#mission{font-size:16px}.tile{padding:8px}:is(#art,#enlarged) table{font-size:13px}nav{gap:6px}button{padding:8px 10px}}
 @media(max-width:410px){#panel{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:7px;align-items:center}.tile label{grid-column:1/-1}.tile select{margin:3px 0}.stepper{margin:0}.stepper span{display:none}.stepper button{min-height:44px;min-width:44px}nav select{flex-basis:100%}#shuffle{flex:1}.cell b{font-size:16px}}
+
+/* 현장 미션 수업 화면 · 계산, 정답 판정과 원래 도면 치수는 그대로 사용 */
+@media screen{
+:root{--tone:#6942ad;--glow:#d5bdff;--wash:#f2ecff;--line:#d7e3ec;--teal:var(--tone);--navy:#11273b}
+body{background:linear-gradient(180deg,var(--wash),#f3f7fb 420px) fixed;color:#142b40;font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif}
+main{padding:16px 18px 36px}
+#work-head{background:#102136;display:flex;align-items:center;gap:12px;justify-content:flex-start;flex-wrap:nowrap;border-radius:17px;padding:10px 14px;color:white;box-shadow:0 5px 16px #0d254014;margin:0 0 12px}
+#work-head>svg{flex:none;width:106px;height:auto;stroke:none}
+#work-head svg text{fill:revert}
+#work-head .work-title{flex:1;min-width:0;font-size:17px;letter-spacing:-.04em;line-height:1.38;overflow-wrap:anywhere}
+#work-head small{display:block;color:var(--glow);font-size:12px;margin:0 0 1px;letter-spacing:0;font-weight:650}
+#work-head #score,#work-head #progress{margin:0;font-size:14px;line-height:1.5;padding:7px 11px;border:1px solid #405870;border-radius:12px;background:#203952;color:#fff;max-width:36%;text-align:center;font-variant-numeric:tabular-nums}
+nav,.picker-row{gap:8px}
+nav select,#menu{border:1px solid #b9cdda;background:#fff;box-shadow:0 1px 4px #163a5610;padding:9px 11px;font-weight:700}
+button,select,textarea{border-color:#bfcedc;border-radius:12px;letter-spacing:-.018em}
+button{transition:background-color .14s,border-color .14s,box-shadow .14s}
+#shuffle,#zoom{background:white;border:1px solid var(--tone);color:var(--tone)}
+#checkbar{height:6px;border-radius:4px;background:#d8e5eb;overflow:hidden;margin:11px 0}
+#checkbar>span{background:var(--tone);border-radius:5px}
+#title{color:#122942;letter-spacing:-.045em;font-size:clamp(21px,2.4vw,28px);line-height:1.3;margin:13px 0 6px}
+#order,#mission{font-weight:550;line-height:1.56;color:#294359}
+#rule{border-radius:5px 12px 12px 5px;border-left:4px solid var(--tone);background:white;color:#294359;box-shadow:0 2px 7px #13334b08;line-height:1.55}
+#rule b,#stage{color:var(--tone)}
+#role{font-size:14px;font-weight:600;color:#405d77}
+.layout{gap:16px}
+.layout>section:first-child{min-width:0}
+.panel,.box,.layout>section:first-child{background:white;border-radius:18px;border:1px solid #d6e2ec;box-shadow:0 6px 22px #12375209,0 1px 3px #12375208}
+.layout>section:first-child{padding:12px}
+:is(#art,#enlarged),.plant{background-color:#10263b;background-image:linear-gradient(#82bbdd0d 1px,transparent 1px),linear-gradient(90deg,#82bbdd0d 1px,transparent 1px);background-size:20px 20px;border:1px solid #213d57;box-shadow:inset 0 1px #7ec3e626;border-radius:14px;color:#f0f7ff}
+:is(#art,#enlarged) .cell{background:#1e3951;border:1px solid #3a546a;border-radius:11px;padding:9px}
+:is(#art,#enlarged) .cell b{font-variant-numeric:tabular-nums;color:var(--glow)}
+:is(#art,#enlarged) .hit{background:#116457}
+#art svg text{font-family:'Malgun Gothic',sans-serif}
+#art svg,#enlarged svg{overflow:visible}
+.tile{border:1px solid #d5e1ed;border-radius:13px;background:#f5f8fc}
+.tile label{font-weight:750;color:#213e59}
+.stepper button{background:white;border:1px solid #b4c8d8;color:var(--tone);font-size:21px;box-shadow:0 2px 0 #d1dde8;min-height:42px;min-width:42px}
+#run,#next,#retry{background:var(--tone);border-color:var(--tone);color:white;box-shadow:0 3px 8px #13365015}
+#run{min-height:48px;font-size:16px}
+#selection{background:var(--wash);color:#142e47;padding:10px}
+#setup h2,.panel h2{color:#173751}
+#status{color:#355470}
+details{background:#f3f7fb;border-radius:11px;padding:7px 11px}
+summary{color:#214962;font-weight:650}
+#banner{box-shadow:inset 4px 0 #e2a244;line-height:1.55}
+#banner.good{box-shadow:inset 4px 0 #178269}
+#out,#feedback{scroll-margin-top:14px}
+#samples button{box-shadow:0 2px 5px #12294208}
+#samples button[aria-pressed=true]{background:var(--wash);border-color:var(--tone)}
+#settings button[aria-pressed=true]{border-color:var(--tone)}
+#settings .step,#stage{border-radius:7px;font-size:14px}
+#stage{background:white;padding:4px 9px}
+#stage+#role{margin-left:auto}
+#guessLine button{min-height:44px}
+@media(hover:hover){button:not(:disabled):hover{box-shadow:0 0 0 2px var(--tone),0 4px 10px #12375211}}
+@media(max-width:760px){
+ main{padding:10px 11px 28px}
+ #work-head{gap:8px;padding:8px 10px;margin-bottom:9px;border-radius:13px}
+ #work-head>svg{width:76px}
+ #work-head .work-title{font-size:15px}
+ #work-head #score,#work-head #progress{padding:5px 7px;font-size:12.5px}
+ #work-head small{font-size:11.5px}
+ #title{margin:10px 0 5px}
+ #order,#mission{font-size:16px}
+ #rule{padding:8px 10px;font-size:14px}
+ .layout{gap:11px}
+ .layout>section:first-child{padding:8px}
+ .box,.panel{padding:11px}
+ #act{gap:6px}
+}
+@media(max-width:355px){#work-head>svg{width:60px}#work-head .work-title{font-size:14px}.panel,.box{padding:9px}main{padding:8px}#samples button{padding:4px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+}
 </style></head>
 <body><main>
-<header><span>컴퓨터활용능력 1급</span><span id="score"></span></header>
+<div id="work-head"><svg aria-hidden="true" focusable="false" viewBox="0 0 160 68" class="lesson-picture" data-scene="sheet:sum" stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="0" width="160" height="68" fill="#0c1c32" rx="10" stroke="none"/><g opacity=".12"><g transform="translate(0 0) scale(1)"><path d="M0 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M13.333333333333334 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M26.666666666666668 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M40 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M53.333333333333336 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M66.66666666666667 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M80 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M93.33333333333333 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M106.66666666666667 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M120 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M133.33333333333334 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M146.66666666666666 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M160 0v68" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 0h160" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 13.6h160" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 27.2h160" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 40.8h160" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 54.4h160" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 68h160" fill="none" stroke="#90accb" stroke-width="1"/></g></g><path d="M117 0h43v68H91Z" fill="#392f5e" stroke="none" stroke-width="0"/><g transform="translate(6 5) scale(1)"><rect x="5" y="6" width="69" height="47" fill="#eff8ff" rx="3" stroke="none"/><rect x="5" y="6" width="69" height="10" fill="#6ee8c4" rx="3" stroke="none"/><g transform="translate(6 16) scale(1)"><path d="M0 0v36" fill="none" stroke="#90accb" stroke-width="1"/><path d="M22.333333333333332 0v36" fill="none" stroke="#90accb" stroke-width="1"/><path d="M44.666666666666664 0v36" fill="none" stroke="#90accb" stroke-width="1"/><path d="M67 0v36" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 0h67" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 12h67" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 24h67" fill="none" stroke="#90accb" stroke-width="1"/><path d="M0 36h67" fill="none" stroke="#90accb" stroke-width="1"/></g><rect x="29" y="29" width="20" height="10" fill="#885bdf" rx="0" stroke="none"/><path d="M8 11h13" fill="none" stroke="#0c1c32" stroke-width="2"/></g><path d="M86 34h12l-4-4m4 4-4 4" fill="none" stroke="#90accb" stroke-width="1.8"/><g transform="translate(108 15) scale(1)"><rect x="0" y="3" width="41" height="34" fill="#392f5e" rx="8" stroke="#885bdf"/><text x="20" y="26" style="fill:#ffc66b" font-size="22" text-anchor="middle" font-family="Arial,Malgun Gothic,sans-serif" font-weight="bold">Σ</text></g></svg><b class="work-title"><small>현장 미션</small>컴퓨터활용능력 1급</b><span id="score"></span></div>
 <nav><select id="menu" aria-label="다른 문제 선택"></select><button id="shuffle">↝ 다른 문제 뽑기</button><button id="restart">다시 시작</button></nav>
 <div id="checkbar"><span></span></div>
 <h1 id="title"></h1><p id="mission"></p><div id="rule"></div><div id="prior" hidden></div>
